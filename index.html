@@ -48,8 +48,8 @@ button.verde{background:#28A745}button.vermelho{background:#DC3545}button.cinza{
 <body>
 <div class="topo">
 <div id="topoApp">
-<img class="logoAppImg" id="logoAppImg" style="display:none" onerror="this.style.display='none'">
-<div class="logoApp" id="logoAppCirculo">✝</div>
+<img class="logoAppImg" id="logoAppImg" src="IMG-20261112-WA8647.jpg" onerror="this.style.display='none'">
+<div class="logoApp" id="logoAppCirculo" style="display:none">✝</div>
 <h1>EKLÉSIA <span>CONECTADA</span></h1>
 <p>IGREJA • COMUNHÃO • PROPÓSITO</p>
 <p style="margin-top:8px;font-size:13px;opacity:1">✨ Sua igreja conectada em um só lugar ✨</p>
@@ -158,7 +158,7 @@ function setTxt(id,v){var el=document.getElementById(id);if(el){el.innerHTML=v;}
 function setVal(id,v){var el=document.getElementById(id);if(el){el.value=v;}}
 function getVal(id){var el=document.getElementById(id);return el?el.value:"";}
 function carregarLogoApp(){
-var salvo=localStorage.getItem("eklesia_logo_app")||"";
+var salvo=localStorage.getItem("eklesia_logo_app")||"IMG-20261112-WA8647.jpg";
 var img=document.getElementById("logoAppImg");
 var circ=document.getElementById("logoAppCirculo");
 if(salvo&&img){img.src=salvo;img.style.display="block";if(circ){circ.style.display="none";}}
