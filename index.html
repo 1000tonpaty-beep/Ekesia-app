@@ -3,19 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Igreja Batista Transformação - Eklésia Conectada</title>
+<title>Igreja Batista Transformação</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#EEF2F7;padding-bottom:30px}
-.topo{background:linear-gradient(180deg,#0A2A5E 0%,#123A7A 100%);color:#fff;padding:28px 16px 24px;text-align:center;border-radius:0 0 32px 32px;box-shadow:0 8px 20px rgba(10,42,94,.25)}
-.topo h1{font-size:28px;line-height:1.1}.topo h1 span{color:#FFD700}.topo p{font-size:12px;opacity:.9}
-.logo{width:auto;max-width:92%;height:auto;max-height:140px;object-fit:contain;background:#fff;border-radius:16px;border:4px solid #D4A017;padding:6px;display:block;margin:0 auto 10px}
-.logoAppImg{width:auto;max-width:92%;height:auto;max-height:200px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;display:block;margin:0 auto 14px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.logoApp{width:90px;height:90px;border-radius:50%;background:#FFD700;color:#0A2A5E;font-size:48px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
-.nomeIgrejaTopo{font-size:24px;font-weight:bold;line-height:1.1}
-.pastorTopo{font-size:13px;opacity:.9;margin-top:6px}
-.boasVindas{font-size:20px;font-weight:bold;color:#0A2A5E;text-align:center;line-height:1.3}
-.boasVindas span{color:#D4A017}
+.topo{background:linear-gradient(180deg,#0A2A5E 0%,#123A7A 100%);color:#fff;padding:20px 16px 18px;text-align:center;border-radius:0 0 32px 32px;box-shadow:0 8px 20px rgba(10,42,94,.25)}
+.logo{width:auto;max-width:92%;height:auto;max-height:200px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;display:block;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.logoAppImg{width:auto;max-width:92%;height:auto;max-height:200px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;display:block;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.logoApp{width:90px;height:90px;border-radius:50%;background:#FFD700;color:#0A2A5E;font-size:48px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.boasVindas{font-size:22px;font-weight:bold;color:#0A2A5E;text-align:center;line-height:1.3}
 .subBoas{font-size:13px;color:#666;text-align:center;margin-top:6px;line-height:1.4}
 .btnHome{display:flex;align-items:center;gap:12px;text-align:left;padding:16px!important}
 .btnHome .ico{font-size:30px;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -42,7 +38,7 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 .niverCard.hojeCard{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-color:#28A745}.niverCard h2{font-size:22px;color:#0A2A5E}
 .badgeADM{background:#FFD700;color:#333;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:bold}
 .badgeTES{background:#28A745;color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:bold}
-.rodape{text-align:center;padding:20px 12px 6px;color:#888;font-size:11px;line-height:1.5}.rodape b{color:#0A2A5E;font-size:13px}.rodape span{color:#D4A017}
+.rodape{text-align:center;padding:20px 12px 6px;color:#888;font-size:11px;line-height:1.5}.rodape b{color:#0A2A5E;font-size:13px}
 @media print{body{background:#fff}.topo,.menu,button,#cardLancar,#filtroMes,.rodape{display:none!important}.wrap{padding:0}.card{box-shadow:none;border:1px solid #000}#tela-home,#tela-pastor-inicio,#tela-pastor-membros,#tela-pastor-conteudo,#tela-pastor-niver,#tela-pastor-igreja,#tela-membro{display:none!important}#tela-pastor-fin{display:block!important}}
 </style>
 </head>
@@ -51,30 +47,27 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 <div id="topoApp">
 <img class="logoAppImg" id="logoAppImg" src="IMG-20261112-WA8647.jpg" onerror="this.style.display='none'">
 <div class="logoApp" id="logoAppCirculo" style="display:none">✝</div>
-<h1>EKLÉSIA <span>CONECTADA</span></h1>
-<p>IGREJA BATISTA TRANSFORMAÇÃO • COMUNHÃO • PROPÓSITO</p>
-<p style="margin-top:8px;font-size:13px;opacity:1">✨ Vidas transformadas, propósitos restaurados ✨</p>
 </div>
 <div id="topoIgreja" style="display:none">
 <img class="logo" id="logoTop" src="IMG-20261112-WA8647.jpg" onerror="this.style.display='none'">
-<div class="nomeIgrejaTopo" id="nomeIgrejaTopo">Igreja Batista Transformação</div>
-<p class="pastorTopo" id="pastorTopo">Igreja Batista Transformação</p>
+<div id="nomeIgrejaTopo" style="display:none">Igreja Batista Transformação</div>
+<p id="pastorTopo" style="display:none">Igreja Batista Transformação</p>
 </div>
 </div>
 <div class="wrap">
 <div id="tela-home">
 <div class="card">
-<div class="boasVindas">Bem-vindo à <span>Igreja Batista Transformação!</span><br>Quem é você hoje?</div>
-<p class="subBoas">App exclusivo da nossa igreja.<br>Escolha uma opção abaixo para entrar.</p>
+<div class="boasVindas">Bem-vindo!<br>Quem é você hoje?</div>
+<p class="subBoas">Escolha uma opção abaixo para entrar.</p>
 <button type="button" class="btnHome" onclick="mostrarForm('pastor')"><span class="ico">🙏</span><span class="txt"><b>SOU PASTOR</b><small>Gerenciar minha igreja</small></span><span style="margin-left:auto;font-size:20px">›</span></button>
 <button type="button" class="btnHome verde" onclick="mostrarForm('membro')"><span class="ico">👥</span><span class="txt"><b>SOU MEMBRO</b><small>Ver avisos, agenda e devocional</small></span><span style="margin-left:auto;font-size:20px">›</span></button>
 <button type="button" class="btnHome rosa" onclick="mostrarForm('visitante')"><span class="ico">💛</span><span class="txt"><b>SOU VISITANTE</b><small>Quero conhecer a igreja</small></span><span style="margin-left:auto;font-size:20px">›</span></button>
 <div class="versiculo">“Onde dois ou três estiverem reunidos em meu nome, ali estou no meio deles.”<br><b>— Mateus 18:20</b></div>
 </div>
-<div id="form-pastor" class="card" style="display:none"><h3>🙏 Entrar como Pastor</h3><p style="font-size:13px;color:#555">Igreja: <b>Igreja Batista Transformação</b></p><label>Senha do Pastor:</label><input id="senhaPastorHome" type="password" placeholder="Senha do pastor"><button type="button" onclick="entrarPastor()">ENTRAR COMO PASTOR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
-<div id="form-membro" class="card" style="display:none"><h3>👥 Entrar como Membro</h3><p style="font-size:13px;color:#555">Igreja: <b>Igreja Batista Transformação</b></p><input id="membroNomeLogin" placeholder="Seu nome completo"><input id="membroSenhaLogin" type="password" placeholder="Sua senha"><button type="button" class="verde" onclick="entrarMembro()">ENTRAR COMO MEMBRO</button><button type="button" class="outline" onclick="mostrarCadastroMembro()">NÃO TENHO CADASTRO - QUERO ME CADASTRAR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
+<div id="form-pastor" class="card" style="display:none"><h3>🙏 Entrar como Pastor</h3><label>Senha do Pastor:</label><input id="senhaPastorHome" type="password" placeholder="Senha do pastor"><button type="button" onclick="entrarPastor()">ENTRAR COMO PASTOR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
+<div id="form-membro" class="card" style="display:none"><h3>👥 Entrar como Membro</h3><input id="membroNomeLogin" placeholder="Seu nome completo"><input id="membroSenhaLogin" type="password" placeholder="Sua senha"><button type="button" class="verde" onclick="entrarMembro()">ENTRAR COMO MEMBRO</button><button type="button" class="outline" onclick="mostrarCadastroMembro()">NÃO TENHO CADASTRO - QUERO ME CADASTRAR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
 <div id="form-cadastro-membro" class="card" style="display:none"><h3>📝 Cadastrar como Novo Membro</h3><p style="font-size:13px;color:#555">Preencha e o pastor vai aprovar seu cadastro!</p><input id="cadMembroNome" placeholder="Seu nome completo"><input id="cadMembroTel" placeholder="Seu celular"><input id="cadMembroNasc" type="date"><input id="cadMembroSenha" placeholder="Crie uma senha"><button type="button" class="verde" onclick="cadastrarMembroNovo()">ENVIAR MEU CADASTRO</button><button type="button" class="cinza" onclick="mostrarForm('membro')">VOLTAR PARA ENTRAR</button></div>
-<div id="form-visitante" class="card" style="display:none"><h3>💛 Sou Visitante</h3><p style="font-size:13px;color:#555">Igreja: <b>Igreja Batista Transformação</b></p><input id="visitNome" placeholder="Seu nome"><input id="visitTel" placeholder="Seu celular (opcional)"><button type="button" class="rosa" onclick="cadastrarVisitante()">QUERO CONHECER A IGREJA</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
+<div id="form-visitante" class="card" style="display:none"><h3>💛 Sou Visitante</h3><input id="visitNome" placeholder="Seu nome"><input id="visitTel" placeholder="Seu celular (opcional)"><button type="button" class="rosa" onclick="cadastrarVisitante()">QUERO CONHECER A IGREJA</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
 </div>
 <div id="tela-pastor" style="display:none">
 <div class="menu">
@@ -145,7 +138,7 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 <div class="card"><button type="button" class="cinza" onclick="sair()">SAIR</button></div>
 </div>
 </div>
-<div class="rodape"><b>EKLÉSIA <span>CONECTADA</span></b><br>IGREJA BATISTA TRANSFORMAÇÃO • COMUNHÃO • PROPÓSITO<br>Vidas transformadas, propósitos restaurados</div>
+<div class="rodape"><b>Vidas transformadas, propósitos restaurados</b></div>
 <script>
 var DB_KEY="eklesia_db_v2";
 var NOME_IGREJA_FIXO="Igreja Batista Transformação";
@@ -177,7 +170,6 @@ var b=document.getElementById("topoIgreja");if(b){b.style.display="none";}
 function mostrarTopoIgreja(){
 var a=document.getElementById("topoApp");if(a){a.style.display="none";}
 var b=document.getElementById("topoIgreja");if(b){b.style.display="block";}
-if(igrejaAtual){setTxt("nomeIgrejaTopo",igrejaAtual);}
 }
 function irPara(t){
 var telas=["inicio","membros","fin","conteudo","niver","igreja"];
@@ -217,8 +209,6 @@ alert("Cadastro enviado, "+n+"! Aguarde o pastor aprovar. Depois é só entrar c
 mostrarForm('membro');
 setVal("membroNomeLogin",n);
 }
-function sincronizarIgreja(nome){igrejaAtual=NOME_IGREJA_FIXO;}
-function sincronizarSelects(){}
 function mostrarHome(){
 document.getElementById("tela-home").style.display="block";
 document.getElementById("tela-pastor").style.display="none";
@@ -229,7 +219,7 @@ carregarLogoApp();
 function entrarPastor(){
 var senha=getVal("senhaPastorHome").trim();
 var ig=db.igrejas[NOME_IGREJA_FIXO];
-if(ig.senha!==senha){alert("Senha do pastor errada! Se for a primeira vez, a senha é 1234. Depois você pode trocar em Minha Igreja > Meu Perfil.");return;}
+if(ig.senha!==senha){alert("Senha do pastor errada!");return;}
 igrejaAtual=NOME_IGREJA_FIXO;
 abrirPainelPastor();
 }
@@ -238,7 +228,6 @@ document.getElementById("tela-home").style.display="none";
 document.getElementById("tela-membro").style.display="none";
 document.getElementById("tela-pastor").style.display="block";
 mostrarTopoIgreja();
-setTxt("pastorTopo","Pastor "+igreja().pastor+" - Igreja Batista Transformação");
 irPara("inicio");
 carregar();
 }
@@ -251,16 +240,15 @@ var achado=null;
 for(var i=0;i<ig.membros.length;i++){if(ig.membros[i].nome.toLowerCase()==nomeM.toLowerCase()&&ig.membros[i].senha==senhaM){achado=ig.membros[i];}}
 if(!achado){
 var pend=false;for(var p=0;p<ig.pendentes.length;p++){if(ig.pendentes[p].nome.toLowerCase()==nomeM.toLowerCase()){pend=true;}}
-if(pend){alert("Seu cadastro ainda está esperando o pastor aprovar! Fala com o pastor!");}else{alert("Você ainda não tem cadastro! Clica em NÃO TENHO CADASTRO - QUERO ME CADASTRAR e faz seu cadastro!");}
+if(pend){alert("Seu cadastro ainda está esperando o pastor aprovar!");}else{alert("Você ainda não tem cadastro! Clica em NÃO TENHO CADASTRO - QUERO ME CADASTRAR e faz seu cadastro!");}
 return;}
 igrejaAtual=NOME_IGREJA_FIXO;membroAtual=achado.nome;
 document.getElementById("tela-home").style.display="none";
 document.getElementById("tela-pastor").style.display="none";
 document.getElementById("tela-membro").style.display="block";
 mostrarTopoIgreja();
-setTxt("pastorTopo","Membro da Igreja Batista Transformação");
 setTxt("membroBoas","Olá, "+achado.nome+"!");
-setTxt("membroIgrejaNome","Igreja: Igreja Batista Transformação");
+setTxt("membroIgrejaNome","");
 var av="";for(var a=0;a<ig.avisos.length;a++){av+="<div class='caixa'><small>"+ig.avisos[a].data+"</small><br>"+ig.avisos[a].texto+"</div>";}
 if(!av){av="<div class='vazio'>Nenhum aviso ainda</div>";}
 setTxt("membroAvisos",av);
@@ -274,7 +262,7 @@ var n=getVal("visitNome").trim();var t=getVal("visitTel").trim();
 if(!n){alert("Digite seu nome!");return;}
 db.igrejas[NOME_IGREJA_FIXO].visitantes.push({nome:n,tel:t});
 salvarDB();setVal("visitNome","");setVal("visitTel","");
-alert("Obrigado, "+n+"! O pastor da Igreja Batista Transformação já vai te receber!");
+alert("Obrigado, "+n+"! O pastor já vai te receber!");
 }
 function enviarPedido(){
 var txt=getVal("pedidoTexto").trim();
@@ -306,7 +294,6 @@ document.getElementById("blocoSaida").style.display="block";
 if(card){card.className="card cardSaida";}
 if(btn){btn.className="vermelho";btn.innerHTML="LANÇAR SAÍDA";}
 if(titulo){titulo.innerHTML="Lançar Saída";}
-var ig=igreja();
 var html="<option value=''>Quem pagou?</option>";
 html+="<option value='Pastor'>Pastor</option>";
 html+="<option value='Tesoureiro'>Tesoureiro</option>";
@@ -485,8 +472,6 @@ if(finFil[i].tipo=="entrada"){entr+=finFil[i].valor;}else{said+=finFil[i].valor;
 if(finFil[i].forma=="PIX"){pix+=finFil[i].valor;}else{din+=finFil[i].valor;}
 }
 var saldo=entr-said;
-setTxt("nomeIgrejaTopo",igrejaAtual);
-setTxt("pastorTopo","Pastor "+ig.pastor+" - Igreja Batista Transformação");
 setTxt("olaPastor",ig.pastor);
 setTxt("admInfo",ig.adm?"Seu ADM: "+ig.adm:"");
 setTxt("tesInfo",ig.tesoureiro?"Tesoureiro: "+ig.tesoureiro:"");
