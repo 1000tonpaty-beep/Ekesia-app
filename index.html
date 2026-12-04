@@ -22,9 +22,11 @@ body{background:#EEF2F7;padding-bottom:30px}
 .btnHome .txt b{display:block;font-size:16px}
 .btnHome .txt small{font-size:12px;opacity:.9;font-weight:normal}
 .versiculo{background:linear-gradient(135deg,#FFF8E1,#FFE0B2);border:1px solid #FFE0A8;border-radius:16px;padding:14px;text-align:center;font-size:13px;color:#5D4037;line-height:1.5;margin-top:12px}
-.menu{display:flex;gap:6px;padding:12px;overflow-x:auto}
-.menu button{white-space:nowrap;padding:10px 14px;border:none;border-radius:20px;background:#fff;font-weight:bold;color:#0A2A5E}
-.menu button.on{background:#0A2A5E;color:#fff}
+.menu{display:flex;gap:8px;padding:12px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu button{white-space:nowrap;padding:11px 16px;border:2px solid #fff;border-radius:25px;background:#fff;font-weight:bold;color:#0A2A5E;box-shadow:0 2px 6px rgba(0,0,0,.08);width:auto;flex-shrink:0;margin-top:0}
+.menu button.on{background:#0A2A5E;color:#fff;border-color:#0A2A5E}
+.badgePend{background:#DC3545;color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;margin-left:4px}
 .wrap{padding:0 12px}.card{background:#fff;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}.card h3{color:#0A2A5E}
 .cardEntrada{border:3px solid #28A745!important}.cardEntrada h3{color:#28A745!important}
 .cardSaida{border:3px solid #DC3545!important}.cardSaida h3{color:#DC3545!important}
@@ -34,6 +36,10 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 button{padding:12px;border:none;border-radius:12px;background:#0A2A5E;color:#fff;font-weight:bold;margin-top:10px;width:100%}
 button.verde{background:#28A745}button.vermelho{background:#DC3545}button.cinza{background:#eee;color:#333}button.rosa{background:#E91E63}button.dourado{background:linear-gradient(135deg,#D4A017,#FFD700);color:#333}
 button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
+button.pequeno{width:auto;padding:8px 14px;font-size:13px}
+.senhaWrap{position:relative}
+.senhaWrap input{padding-right:48px}
+.olho{position:absolute;right:6px;top:12px;width:38px!important;padding:8px!important;background:#eee!important;color:#333!important;margin:0!important;font-size:16px}
 .item{padding:12px;border-bottom:1px solid #eee}.vazio{background:#F8F9FA;padding:14px;border-radius:12px;text-align:center;color:#888}
 .verdeTxt{color:#28A745!important}.vermTxt{color:#DC3545!important}label{font-size:12px;color:#555}
 .caixa{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}
@@ -41,7 +47,6 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 .perfilFoto{text-align:center}
 .perfilNome{font-size:20px;color:#0A2A5E;text-align:center;line-height:1.2;margin:4px 0 12px}
 .perfilInfo{background:#F8F9FA;border-radius:12px;padding:12px;text-align:left;line-height:1.8;font-size:14px}
-.perfilInfo b{color:#333}
 .perfilForm{text-align:left;margin-top:12px}
 .niverCard{background:linear-gradient(135deg,#FFF8E1,#FFE0B2);border:2px solid #D4A017;border-radius:18px;padding:16px;margin-top:12px;text-align:center}
 .niverCard.hojeCard{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-color:#28A745}.niverCard h2{font-size:22px;color:#0A2A5E}
@@ -51,61 +56,58 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 .membroLinha .mInfo{flex:1;min-width:0}
 .membroLinha .mNome{font-size:15px;color:#0A2A5E;font-weight:bold;line-height:1.2}
 .membroLinha .mSub{font-size:12px;color:#777;margin-top:3px}
+.albumCard{border:2px solid #0A2A5E;border-radius:16px;padding:12px;margin-top:10px;background:#F8F9FA;cursor:pointer}
+.fotoGrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.fotoGrid img{width:calc(33% - 6px);aspect-ratio:1;object-fit:cover;border-radius:10px;border:2px solid #ddd}
+.verso{background:#FFF8E1;border-radius:12px;padding:12px;line-height:1.7;font-size:14px;margin-top:10px}
+.hinoCard{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
 .rodape{text-align:center;padding:20px 12px 6px;color:#888;font-size:11px;line-height:1.5}.rodape b{color:#0A2A5E;font-size:13px}
 @media print{body{background:#fff}.topo,.menu,button,#cardLancar,#filtroMes,.rodape{display:none!important}.wrap{padding:0}.card{box-shadow:none;border:1px solid #000}#tela-home,#tela-pastor-inicio,#tela-pastor-membros,#tela-pastor-conteudo,#tela-pastor-niver,#tela-pastor-igreja,#tela-membro{display:none!important}#tela-pastor-fin{display:block!important}}
 </style>
 </head>
 <body>
 <div class="topo">
-<div id="topoApp">
-<img class="logoAppImg" id="logoAppImg" src="IMG-20261112-WA8647.jpg" onerror="this.style.display='none'">
-<div class="logoApp" id="logoAppCirculo" style="display:none">✝</div>
-</div>
-<div id="topoIgreja" style="display:none">
-<img class="logo" id="logoTop" src="IMG-20261112-WA8647.jpg" onerror="this.style.display='none'">
-<div id="nomeIgrejaTopo" style="display:none">Igreja Batista Transformação</div>
-<p id="pastorTopo" style="display:none">Igreja Batista Transformação</p>
-</div>
+<div id="topoApp"><img class="logoAppImg" id="logoAppImg" src="IMG-20261112-WA8647.jpg" onerror="this.style.display='none'"><div class="logoApp" id="logoAppCirculo" style="display:none">✝</div></div>
+<div id="topoIgreja" style="display:none"><img class="logo" id="logoTop" src="IMG-20261112-WA8647.jpg" onerror="this.style.display='none'"><div id="nomeIgrejaTopo" style="display:none">Igreja Batista Transformação</div><p id="pastorTopo" style="display:none">Igreja Batista Transformação</p></div>
 </div>
 <div class="wrap">
 <div id="tela-home">
-<div class="card">
-<div class="boasVindas">Bem-vindo!<br>Quem é você hoje?</div>
-<p class="subBoas">Escolha uma opção abaixo para entrar.</p>
+<div class="card"><div class="boasVindas">Bem-vindo!<br>Quem é você hoje?</div><p class="subBoas">Escolha uma opção abaixo para entrar.</p>
 <button type="button" class="btnHome" onclick="mostrarForm('pastor')"><span class="ico">🙏</span><span class="txt"><b>SOU PASTOR</b><small>Gerenciar minha igreja</small></span><span style="margin-left:auto;font-size:20px">›</span></button>
 <button type="button" class="btnHome verde" onclick="mostrarForm('membro')"><span class="ico">👥</span><span class="txt"><b>SOU MEMBRO</b><small>Ver avisos, agenda e devocional</small></span><span style="margin-left:auto;font-size:20px">›</span></button>
 <button type="button" class="btnHome rosa" onclick="mostrarForm('visitante')"><span class="ico">💛</span><span class="txt"><b>SOU VISITANTE</b><small>Quero conhecer a igreja</small></span><span style="margin-left:auto;font-size:20px">›</span></button>
-<div class="versiculo">“Onde dois ou três estiverem reunidos em meu nome, ali estou no meio deles.”<br><b>— Mateus 18:20</b></div>
-</div>
-<div id="form-pastor" class="card" style="display:none"><h3>🙏 Entrar como Pastor</h3><label>Senha do Pastor:</label><input id="senhaPastorHome" type="password" placeholder="Senha do pastor"><button type="button" onclick="entrarPastor()">ENTRAR COMO PASTOR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
-<div id="form-membro" class="card" style="display:none"><h3>👥 Entrar como Membro</h3><input id="membroNomeLogin" placeholder="Seu nome completo"><input id="membroSenhaLogin" type="password" placeholder="Sua senha"><button type="button" class="verde" onclick="entrarMembro()">ENTRAR COMO MEMBRO</button><button type="button" class="outline" onclick="mostrarCadastroMembro()">NÃO TENHO CADASTRO - QUERO ME CADASTRAR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
-<div id="form-cadastro-membro" class="card" style="display:none"><h3>📝 Cadastrar como Novo Membro</h3><p style="font-size:13px;color:#555">Preencha e o pastor vai aprovar seu cadastro!</p><label>Sua foto:</label><input type="file" id="cadMembroFoto" accept="image/*" onchange="lerFotoCadastro(event)"><img id="prevFotoCad" style="display:none;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:10px auto;border:4px solid #D4A017"><input id="cadMembroNome" placeholder="Seu nome completo"><input id="cadMembroTel" placeholder="Seu celular"><input id="cadMembroNasc" type="date"><label>Você já é batizado?</label><select id="cadMembroBatizado"><option value="Não">Não - Ainda não sou batizado</option><option value="Sim">Sim - Já sou batizado</option></select><input id="cadMembroSenha" placeholder="Crie uma senha"><button type="button" class="verde" onclick="cadastrarMembroNovo()">ENVIAR MEU CADASTRO</button><button type="button" class="cinza" onclick="mostrarForm('membro')">VOLTAR PARA ENTRAR</button></div>
+<div class="versiculo">“Onde dois ou três estiverem reunidos em meu nome, ali estou no meio deles.”<br><b>— Mateus 18:20</b></div></div>
+<div id="form-pastor" class="card" style="display:none"><h3>🙏 Entrar como Pastor</h3><label>Senha do Pastor:</label><div class="senhaWrap"><input id="senhaPastorHome" type="password" placeholder="Senha do pastor"><button type="button" class="olho" onclick="toggleSenha('senhaPastorHome',this)">👁️</button></div><button type="button" onclick="entrarPastor()">ENTRAR COMO PASTOR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
+<div id="form-membro" class="card" style="display:none"><h3>👥 Entrar como Membro</h3><label>Escolha seu nome:</label><select id="membroNomeLogin"><option value="">Selecione seu nome...</option></select><label>Sua senha:</label><div class="senhaWrap"><input id="membroSenhaLogin" type="password" placeholder="Sua senha"><button type="button" class="olho" onclick="toggleSenha('membroSenhaLogin',this)">👁️</button></div><button type="button" class="verde" onclick="entrarMembro()">ENTRAR COMO MEMBRO</button><button type="button" class="outline" onclick="mostrarCadastroMembro()">NÃO TENHO CADASTRO - QUERO ME CADASTRAR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
+<div id="form-cadastro-membro" class="card" style="display:none"><h3>📝 Cadastrar como Novo Membro</h3><p style="font-size:13px;color:#555">Preencha e o pastor vai aprovar seu cadastro!</p><label>Sua foto:</label><input type="file" id="cadMembroFoto" accept="image/*" onchange="lerFotoCadastro(event)"><img id="prevFotoCad" style="display:none;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:10px auto;border:4px solid #D4A017"><input id="cadMembroNome" placeholder="Seu nome completo"><input id="cadMembroTel" placeholder="Seu celular"><input id="cadMembroNasc" type="date"><label>Você já é batizado?</label><select id="cadMembroBatizado"><option value="Não">Não - Ainda não sou batizado</option><option value="Sim">Sim - Já sou batizado</option></select><label>Crie uma senha:</label><div class="senhaWrap"><input id="cadMembroSenha" type="password" placeholder="Crie uma senha"><button type="button" class="olho" onclick="toggleSenha('cadMembroSenha',this)">👁️</button></div><button type="button" class="verde" onclick="cadastrarMembroNovo()">ENVIAR MEU CADASTRO</button><button type="button" class="cinza" onclick="mostrarForm('membro')">VOLTAR PARA ENTRAR</button></div>
 <div id="form-visitante" class="card" style="display:none"><h3>💛 Sou Visitante</h3><input id="visitNome" placeholder="Seu nome"><input id="visitTel" placeholder="Seu celular (opcional)"><button type="button" class="rosa" onclick="cadastrarVisitante()">QUERO CONHECER A IGREJA</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
 </div>
 <div id="tela-pastor" style="display:none">
 <div class="menu">
-<button type="button" id="btn-inicio" class="on" onclick="irPara('inicio')">Início</button>
-<button type="button" id="btn-membros" onclick="irPara('membros')">Membros</button>
-<button type="button" id="btn-fin" onclick="irPara('fin')">Financeiro</button>
-<button type="button" id="btn-conteudo" onclick="irPara('conteudo')">Conteúdo</button>
-<button type="button" id="btn-niver" onclick="irPara('niver')">Aniversariantes</button>
-<button type="button" id="btn-igreja" onclick="irPara('igreja')">Minha Igreja</button>
+<button type="button" id="btn-inicio" class="on" onclick="irPara('inicio')">🏠 Início</button>
+<button type="button" id="btn-membros" onclick="irPara('membros')">👥 Membros <span id="badgePend" class="badgePend" style="display:none">0</span></button>
+<button type="button" id="btn-fin" onclick="irPara('fin')">💰 Financeiro</button>
+<button type="button" id="btn-conteudo" onclick="irPara('conteudo')">📣 Conteúdo</button>
+<button type="button" id="btn-niver" onclick="irPara('niver')">🎂 Aniversariantes</button>
+<button type="button" id="btn-biblia" onclick="irPara('biblia')">📖 Bíblia e Hinos</button>
+<button type="button" id="btn-fotos" onclick="irPara('fotos')">📸 Fotos</button>
+<button type="button" id="btn-igreja" onclick="irPara('igreja')">⚙️ Minha Igreja</button>
 </div>
 <div id="tela-pastor-inicio">
 <div class="card"><h3>Olá, <span id="olaPastor">Pastor</span>!</h3><p id="admInfo"></p><p id="tesInfo"></p><br>
-<div class="nums"><div onclick="irPara('membros')"><b id="nAprov">0</b><span>Membros</span></div><div onclick="irPara('membros')"><b id="nPend">0</b><span>Esperando</span></div><div onclick="irPara('fin')"><b id="nSaldo">R$ 0</b><span>Saldo</span></div></div><br>
-<div class="nums"><div onclick="irPara('fin')"><b id="nEntr">R$ 0</b><span>Entradas</span></div><div onclick="irPara('fin')"><b id="nSaida">R$ 0</b><span>Saídas</span></div><div onclick="irPara('niver')"><b id="nNiverMes">0</b><span>Aniversários do mês</span></div></div></div>
+<div class="nums"><div onclick="irPara('membros')"><b id="nAprov">0</b><span>Membros</span></div><div onclick="irPara('fin')"><b id="nSaldo">R$ 0</b><span>Saldo</span></div><div onclick="irPara('niver')"><b id="nNiverMes">0</b><span>Aniversários do mês</span></div></div><br>
+<div class="nums"><div onclick="irPara('fin')"><b id="nEntr">R$ 0</b><span>Entradas</span></div><div onclick="irPara('fin')"><b id="nSaida">R$ 0</b><span>Saídas</span></div><div onclick="irPara('biblia')"><b>📖</b><span>Bíblia e Hinos</span></div></div></div>
 <div class="card"><h3>Próximos aniversariantes</h3><div id="niverResumo"></div><button type="button" onclick="irPara('niver')">VER TODOS</button></div>
-<div class="card"><h3>Precisa da sua atenção!</h3><div id="pendResumo"></div><button type="button" onclick="irPara('membros')">IR PARA MEMBROS</button></div>
 <div class="card"><h3>Últimos pedidos de oração</h3><div id="pedResumo"></div></div>
+<div class="card"><h3>📸 Últimos álbuns</h3><div id="albunsResumo"></div><button type="button" onclick="irPara('fotos')">VER FOTOS</button></div>
 </div>
 <div id="tela-pastor-membros" style="display:none">
 <button type="button" class="cinza" style="width:auto" onclick="irPara('inicio')">Voltar</button>
-<div class="card"><h3>Pedidos para Aprovar</h3><div id="listaPend"></div></div>
+<div class="card" style="border:2px solid #DC3545"><h3>⏳ Pedidos para Aprovar - Novos Membros</h3><p style="font-size:12px;color:#666">Quem se cadastrou sozinho aparece aqui. Você aprova ou recusa.</p><div id="listaPend"></div></div>
 <div class="card"><h3>Todos os Membros - Ordem A-Z</h3><input id="buscaMembro" placeholder="Buscar membro..." oninput="carregar()"><div id="listaAprov"></div><div id="detalheMembro"></div></div>
-<div class="card"><h3>Pedidos de Oração</h3><div id="listaPedidos"></div></div>
+<div class="card"><h3>Pedidos de Oração - Todos</h3><p style="font-size:12px;color:#666">🔒 Privado = só Pastor e ADM veem. 🌍 Público = todos veem.</p><div id="listaPedidos"></div></div>
 <div class="card"><h3>Visitantes</h3><div id="listaVisit"></div></div>
-<div class="card"><h3>Cadastrar membro</h3><label>Foto do membro:</label><input type="file" id="novoFoto" accept="image/*" onchange="lerFotoManual(event)"><input id="novoMembro" placeholder="Nome completo"><input id="novoTel" placeholder="Celular (opcional) - pode deixar em branco"><input id="novoNasc" type="date"><label>É batizado?</label><select id="novoBatizado"><option value="Não">Não - Ainda não é batizado</option><option value="Sim">Sim - Já é batizado</option></select><input id="novoSenha" placeholder="Senha"><button type="button" onclick="cadastrarManual()">CADASTRAR MEMBRO</button></div>
+<div class="card"><h3>Cadastrar membro</h3><label>Foto do membro:</label><input type="file" id="novoFoto" accept="image/*" onchange="lerFotoManual(event)"><input id="novoMembro" placeholder="Nome completo"><input id="novoTel" placeholder="Celular (opcional)"><input id="novoNasc" type="date"><label>É batizado?</label><select id="novoBatizado"><option value="Não">Não - Ainda não é batizado</option><option value="Sim">Sim - Já é batizado</option></select><input id="novoSenha" placeholder="Senha"><button type="button" onclick="cadastrarManual()">CADASTRAR MEMBRO</button></div>
 </div>
 <div id="tela-pastor-fin" style="display:none">
 <button type="button" class="cinza" style="width:auto" onclick="irPara('inicio')">Voltar</button>
@@ -128,11 +130,21 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 <button type="button" class="cinza" style="width:auto" onclick="irPara('inicio')">Voltar</button>
 <div class="card"><h3>Aviso para a Igreja</h3><textarea id="aviso" placeholder="Ex: Culto Domingo 19h - Traga um amigo!"></textarea><button type="button" onclick="enviarAviso()">ENVIAR AVISO</button><h3 style="margin-top:16px">Histórico de Avisos</h3><div id="histAvisos"></div></div>
 <div class="card"><h3>Devocional</h3><textarea id="devocional"></textarea><button type="button" onclick="postarDev()">POSTAR DEVOCIONAL</button></div>
-<div class="card"><h3>Agenda - Calendário</h3><input id="dataEvento" type="date"><input id="nomeEvento" placeholder="Ex: Culto de Domingo 19h"><input id="detEvento" placeholder="Ex: 19h - Traga um amigo"><label>Repetir esse evento?</label><select id="repetirEvento"><option value="0">Não repetir</option><option value="semana4">Repetir toda semana - 4 vezes</option><option value="semana8">Repetir toda semana - 8 vezes</option><option value="mes3">Repetir todo mês - 3 vezes</option><option value="domingo4">Todo Domingo - 4 Domingos</option></select><input type="hidden" id="editandoEvento" value="-1"><button type="button" id="btnSalvarEvento" onclick="addEvento()">ADICIONAR EVENTO</button><button type="button" class="cinza" id="btnCancelarEdicao" style="display:none" onclick="cancelarEdicaoEvento()">CANCELAR EDIÇÃO</button><div id="listaEventos"></div></div>
+<div class="card"><h3>Agenda - Calendário</h3><input id="dataEvento" type="date"><input id="nomeEvento" placeholder="Ex: Culto de Domingo 19h"><input id="detEvento" placeholder="Ex: 19h - Traga um amigo"><label>Repetir esse evento?</label><select id="repetirEvento"><option value="0">Não repetir</option><option value="semana4">Repetir toda semana - 4 vezes</option><option value="semana8">Repetir toda semana - 8 vezes</option><option value="mes3">Repetir todo mês - 3 vezes</option><option value="domingo4">Todo Domingo - 4 Domingos</option></select><input type="hidden" id="editandoEvento" value="-1"><input type="hidden" id="editandoGrupo" value=""><button type="button" id="btnSalvarEvento" onclick="salvarEventoEscolha('um')">SALVAR SÓ ESTE EVENTO</button><button type="button" class="dourado" id="btnSalvarEventoTodos" style="display:none" onclick="salvarEventoEscolha('todos')">SALVAR TODOS DO GRUPO</button><button type="button" class="cinza" id="btnCancelarEdicao" style="display:none" onclick="cancelarEdicaoEvento()">CANCELAR EDIÇÃO</button><p id="ajudaEditarEvento" style="font-size:12px;color:#666;margin-top:6px"></p><div id="listaEventos"></div></div>
 </div>
 <div id="tela-pastor-niver" style="display:none">
 <button type="button" class="cinza" style="width:auto" onclick="irPara('inicio')">Voltar</button>
 <div class="card"><h3 style="text-align:center">Aniversariantes</h3><label>Ver mês:</label><select id="mesNiver" onchange="carregar()"><option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option><option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option><option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option><option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option></select><div id="listaNiver"></div></div>
+</div>
+<div id="tela-pastor-biblia" style="display:none">
+<button type="button" class="cinza" style="width:auto" onclick="irPara('inicio')">Voltar</button>
+<div class="card"><h3>📖 Bíblia Completa</h3><label>Buscar na Bíblia:</label><input id="buscaBiblia" placeholder="Ex: João 3:16, Salmos 23..." oninput="buscarBiblia()"><label>Livro:</label><select id="livroBiblia" onchange="carregarCapitulos()"></select><label>Capítulo:</label><select id="capBiblia" onchange="mostrarVersiculo()"></select><div id="textoBiblia" class="verso">Escolha um livro e capítulo para ler.</div><button type="button" class="dourado" onclick="window.open('https://www.bible.com/pt','_blank')">ABRIR BÍBLIA COMPLETA ONLINE</button></div>
+<div class="card"><h3>🎵 Hinário - Hinos da Igreja</h3><input id="buscaHino" placeholder="Buscar hino por nome ou número..." oninput="carregarHinos()"><div id="listaHinos"></div></div>
+</div>
+<div id="tela-pastor-fotos" style="display:none">
+<button type="button" class="cinza" style="width:auto" onclick="irPara('inicio')">Voltar</button>
+<div class="card"><h3>📸 Álbuns de Fotos</h3><input id="nomeAlbum" placeholder="Nome do novo álbum - Ex: Culto de Domingo"><button type="button" onclick="criarAlbum()">CRIAR ÁLBUM</button><div id="listaAlbuns"></div></div>
+<div id="detalheAlbum"></div>
 </div>
 <div id="tela-pastor-igreja" style="display:none">
 <button type="button" class="cinza" style="width:auto" onclick="irPara('inicio')">Voltar</button>
@@ -147,7 +159,9 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 <div class="card"><div id="membroFoto" class="perfilFoto"></div><h3 id="membroBoas" style="text-align:center">Olá!</h3><p id="membroIgrejaNome"></p><div id="membroAvisos"></div></div>
 <div class="card"><h3>Devocional</h3><div id="membroDev"></div></div>
 <div class="card"><h3>Agenda da Igreja</h3><div id="membroEventos"></div></div>
-<div class="card"><h3>Pedido de Oração</h3><textarea id="pedidoTexto" placeholder="Escreva seu pedido..."></textarea><button type="button" class="rosa" onclick="enviarPedido()">ENVIAR PEDIDO DE ORAÇÃO</button></div>
+<div class="card"><h3>📖 Bíblia e Hinos</h3><button type="button" onclick="abrirBibliaMembro()">ABRIR BÍBLIA E HINOS</button><div id="bibliaMembro" style="display:none"><label>Livro:</label><select id="livroBibliaM" onchange="carregarCapitulosM()"></select><label>Capítulo:</label><select id="capBibliaM" onchange="mostrarVersiculoM()"></select><div id="textoBibliaM" class="verso"></div><input id="buscaHinoM" placeholder="Buscar hino..." oninput="carregarHinosM()"><div id="listaHinosM"></div></div></div>
+<div class="card"><h3>📸 Fotos da Igreja</h3><div id="membroAlbuns"></div></div>
+<div class="card"><h3>Pedido de Oração</h3><textarea id="pedidoTexto" placeholder="Escreva seu pedido..."></textarea><label>Esse pedido é:</label><select id="pedidoVisibilidade"><option value="publico">🌍 Público - Todos podem ver e orar</option><option value="privado">🔒 Privado - Só Pastor e ADM veem</option></select><button type="button" class="rosa" onclick="enviarPedido()">ENVIAR PEDIDO DE ORAÇÃO</button><div id="membroPedidosPublicos"></div></div>
 <div class="card"><button type="button" class="cinza" onclick="sair()">SAIR</button></div>
 </div>
 </div>
@@ -157,265 +171,51 @@ var DB_KEY="eklesia_db_v2";
 var NOME_IGREJA_FIXO="Igreja Batista Transformação";
 var db={igrejas:{}};
 try{var l=localStorage.getItem(DB_KEY);if(l){db=JSON.parse(l);}if(!db.igrejas){db={igrejas:{}};}}catch(e){db={igrejas:{}};}
-if(!db.igrejas[NOME_IGREJA_FIXO]){
-db.igrejas[NOME_IGREJA_FIXO]={pastor:"Milton",senha:"1234",pix:"",endereco:"",telefone:"",logo:"",adm:"",tesoureiro:"",membros:[],pendentes:[],financas:[],eventos:[],avisos:[],pedidos:[],visitantes:[],devocional:"",pastorTel:""};
-try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){}
-}
-var igrejaAtual=NOME_IGREJA_FIXO;
-localStorage.setItem("eklesia_atual",NOME_IGREJA_FIXO);
-var membroAtual="";
-var fotoCadTemp="";var fotoManualTemp="";var fotoEditTemp="";
+if(!db.igrejas[NOME_IGREJA_FIXO]){db.igrejas[NOME_IGREJA_FIXO]={pastor:"Milton",senha:"1234",pix:"",endereco:"",telefone:"",logo:"",adm:"",tesoureiro:"",membros:[],pendentes:[],financas:[],eventos:[],avisos:[],pedidos:[],visitantes:[],devocional:"",pastorTel:"",albuns:[]};try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){}}
+if(!db.igrejas[NOME_IGREJA_FIXO].albuns){db.igrejas[NOME_IGREJA_FIXO].albuns=[];}
+if(!db.igrejas[NOME_IGREJA_FIXO].pedidos){db.igrejas[NOME_IGREJA_FIXO].pedidos=[];}
+var igrejaAtual=NOME_IGREJA_FIXO;localStorage.setItem("eklesia_atual",NOME_IGREJA_FIXO);
+var membroAtual="";var fotoCadTemp="";var fotoManualTemp="";var fotoEditTemp="";var albumAberto=-1;
+var LIVROS=["Gênesis","Êxodo","Levítico","Números","Deuteronômio","Josué","Juízes","Rute","1 Samuel","2 Samuel","1 Reis","2 Reis","1 Crônicas","2 Crônicas","Esdras","Neemias","Ester","Jó","Salmos","Provérbios","Eclesiastes","Cantares","Isaías","Jeremias","Lamentações","Ezequiel","Daniel","Oséias","Joel","Amós","Obadias","Jonas","Miquéias","Naum","Habacuque","Sofonias","Ageu","Zacarias","Malaquias","Mateus","Marcos","Lucas","João","Atos","Romanos","1 Coríntios","2 Coríntios","Gálatas","Efésios","Filipenses","Colossenses","1 Tessalonicenses","2 Tessalonicenses","1 Timóteo","2 Timóteo","Tito","Filemom","Hebreus","Tiago","1 Pedro","2 Pedro","1 João","2 João","3 João","Judas","Apocalipse"];
+var TEXTOS_BIBLIA={"João|3":"João 3:16 - Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.","Salmos|23":"Salmos 23:1 - O Senhor é o meu pastor, nada me faltará.","Salmos|91":"Salmos 91:1 - Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará.","Mateus|18":"Mateus 18:20 - Onde dois ou três estiverem reunidos em meu nome, ali estou no meio deles.","Jeremias|29":"Jeremias 29:11 - Porque eu bem sei os planos que tenho para vós, diz o Senhor, planos de fazê-los prosperar e não de lhes causar dano, planos de dar-lhes esperança e um futuro.","Filipenses|4":"Filipenses 4:13 - Tudo posso naquele que me fortalece."};
+var HINOS=[{n:1,t:"Firmes nas Promessas",letra:"Firmes nas promessas do meu Salvador, cantarei louvores ao meu Criador. Fio nas promessas, não irei falhar, pela fé em Cristo vou sempre cantar."},{n:2,t:"Amazing Grace - Maravilhosa Graça",letra:"Maravilhosa graça, que a mim salvou, perdido estava eu, mas me encontrou. Era cego e agora vejo, pela graça sou liberto."},{n:3,t:"Porque Ele Vive",letra:"Deus enviou seu Filho amado, para morrer no meu lugar. Na cruz pagou por meus pecados, mas ressurgiu e vivo está. Porque Ele vive, posso crer no amanhã."},{n:4,t:"Grandioso És Tu",letra:"Senhor, meu Deus, quando eu maravilhado, contemplo a tua imensa criação. A terra e o mar e o céu estrelado me falam da tua perfeição."},{n:5,t:"A Deus Seja a Glória",letra:"A Deus seja a glória, pois ele fez tanto por nós. Seu Filho entregou para nos salvar."}];
 function salvarDB(){localStorage.setItem(DB_KEY,JSON.stringify(db));}
 function igreja(){return db.igrejas[igrejaAtual];}
 function setTxt(id,v){var el=document.getElementById(id);if(el){el.innerHTML=v;}}
 function setVal(id,v){var el=document.getElementById(id);if(el){el.value=v;}}
 function getVal(id){var el=document.getElementById(id);return el?el.value:"";}
-function inicialLetra(nome){return nome?nome.charAt(0).toUpperCase():"?";}
-function htmlFoto(foto,nome,pequena){
-if(foto && foto.indexOf("data:image")===0){return "<img src='"+foto+"' class='"+(pequena?"fotoMembroPequena":"fotoMembro")+"'>";}
-if(pequena){return "<span class='fotoPlaceholderPeq'>"+inicialLetra(nome)+"</span>";}
-return "<div class='fotoPlaceholder'>"+inicialLetra(nome)+"</div>";
-}
-function lerFotoCadastro(e){
-var r=new FileReader();r.onload=function(){fotoCadTemp=r.result;var p=document.getElementById("prevFotoCad");if(p){p.src=r.result;p.style.display="block";}};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}
-}
-function lerFotoManual(e){
-var r=new FileReader();r.onload=function(){fotoManualTemp=r.result;};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}
-}
-function lerFotoEdit(e){
-var r=new FileReader();r.onload=function(){fotoEditTemp=r.result;var p=document.getElementById("prevFotoEdit");if(p){p.src=r.result;p.style.display="block";}};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}
-}
-function carregarLogoApp(){
-var salvo=localStorage.getItem("eklesia_logo_app")||"IMG-20261112-WA8647.jpg";
-var img=document.getElementById("logoAppImg");
-var circ=document.getElementById("logoAppCirculo");
-if(salvo&&img){img.src=salvo;img.style.display="block";if(circ){circ.style.display="none";}}
-else{if(img){img.style.display="none";}if(circ){circ.style.display="flex";}}
-}
-function mostrarTopoApp(){
-var a=document.getElementById("topoApp");if(a){a.style.display="block";}
-var b=document.getElementById("topoIgreja");if(b){b.style.display="none";}
-}
-function mostrarTopoIgreja(){
-var a=document.getElementById("topoApp");if(a){a.style.display="none";}
-var b=document.getElementById("topoIgreja");if(b){b.style.display="block";}
-}
-function irPara(t){
-var telas=["inicio","membros","fin","conteudo","niver","igreja"];
-for(var i=0;i<telas.length;i++){
-var s=document.getElementById("tela-pastor-"+telas[i]);if(s){s.style.display="none";}
-var b=document.getElementById("btn-"+telas[i]);if(b){b.className="";}
-}
-var alvo=document.getElementById("tela-pastor-"+t);if(alvo){alvo.style.display="block";}
-var btn=document.getElementById("btn-"+t);if(btn){btn.className="on";}
-window.scrollTo(0,0);
-}
-function mostrarForm(tipo){
-var ids=["form-pastor","form-membro","form-visitante","form-cadastro-membro"];
-for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el){el.style.display="none";}}
-if(!tipo){return;}
-var alvo=document.getElementById("form-"+tipo);
-if(alvo){alvo.style.display="block";alvo.scrollIntoView();}
-}
-function mostrarCadastroMembro(){
-document.getElementById("form-membro").style.display="none";
-var f=document.getElementById("form-cadastro-membro");if(f){f.style.display="block";f.scrollIntoView();}
-}
-function cadastrarMembroNovo(){
-var n=getVal("cadMembroNome").trim();
-var tel=getVal("cadMembroTel").trim();
-var nasc=getVal("cadMembroNasc");
-var senha=getVal("cadMembroSenha").trim();
-var batizado=getVal("cadMembroBatizado");
-if(!n){alert("Digite seu nome completo!");return;}
-if(!senha){alert("Crie uma senha!");return;}
-var ig=igreja();
-for(var i=0;i<ig.membros.length;i++){if(ig.membros[i].nome.toLowerCase()==n.toLowerCase()){alert("Você já está cadastrado! É só entrar como membro!");return;}}
-for(var j=0;j<ig.pendentes.length;j++){if(ig.pendentes[j].nome.toLowerCase()==n.toLowerCase()){alert("Seu cadastro já foi enviado! Aguarde o pastor aprovar!");return;}}
-ig.pendentes.push({nome:n,tel:tel,senha:senha,nasc:nasc,batizado:batizado,foto:fotoCadTemp||""});
-salvarDB();
-setVal("cadMembroNome","");setVal("cadMembroTel","");setVal("cadMembroNasc","");setVal("cadMembroSenha","");fotoCadTemp="";
-var p=document.getElementById("prevFotoCad");if(p){p.style.display="none";}
-alert("Cadastro enviado, "+n+"! Aguarde o pastor aprovar. Depois é só entrar com seu nome e senha!");
-mostrarForm('membro');
-setVal("membroNomeLogin",n);
-}
-function mostrarHome(){
-document.getElementById("tela-home").style.display="block";
-document.getElementById("tela-pastor").style.display="none";
-document.getElementById("tela-membro").style.display="none";
-mostrarTopoApp();
-carregarLogoApp();
-}
-function entrarPastor(){
-var senha=getVal("senhaPastorHome").trim();
-var ig=db.igrejas[NOME_IGREJA_FIXO];
-if(ig.senha!==senha){alert("Senha do pastor errada!");return;}
-igrejaAtual=NOME_IGREJA_FIXO;
-abrirPainelPastor();
-}
-function abrirPainelPastor(){
-document.getElementById("tela-home").style.display="none";
-document.getElementById("tela-membro").style.display="none";
-document.getElementById("tela-pastor").style.display="block";
-mostrarTopoIgreja();
-irPara("inicio");
-carregar();
-}
-function entrarMembro(){
-var ig=db.igrejas[NOME_IGREJA_FIXO];
-var nomeM=getVal("membroNomeLogin").trim();
-var senhaM=getVal("membroSenhaLogin").trim();
-if(!nomeM||!senhaM){alert("Digite seu nome e sua senha!");return;}
-var achado=null;
-for(var i=0;i<ig.membros.length;i++){if(ig.membros[i].nome.toLowerCase()==nomeM.toLowerCase()&&ig.membros[i].senha==senhaM){achado=ig.membros[i];}}
-if(!achado){
-var pend=false;for(var p=0;p<ig.pendentes.length;p++){if(ig.pendentes[p].nome.toLowerCase()==nomeM.toLowerCase()){pend=true;}}
-if(pend){alert("Seu cadastro ainda está esperando o pastor aprovar!");}else{alert("Você ainda não tem cadastro! Clica em NÃO TENHO CADASTRO - QUERO ME CADASTRAR e faz seu cadastro!");}
-return;}
-igrejaAtual=NOME_IGREJA_FIXO;membroAtual=achado.nome;
-document.getElementById("tela-home").style.display="none";
-document.getElementById("tela-pastor").style.display="none";
-document.getElementById("tela-membro").style.display="block";
-mostrarTopoIgreja();
-setTxt("membroBoas","Olá, "+achado.nome+"!");
-setTxt("membroIgrejaNome","");
-setTxt("membroFoto",htmlFoto(achado.foto,achado.nome,false)+"<p style='text-align:center;font-size:13px;color:#555'>"+(achado.batizado=="Sim"?"💧 Batizado":"Batizado: Não")+"</p>");
-var av="";for(var a=0;a<ig.avisos.length;a++){av+="<div class='caixa'><small>"+ig.avisos[a].data+"</small><br>"+ig.avisos[a].texto+"</div>";}
-if(!av){av="<div class='vazio'>Nenhum aviso ainda</div>";}
-setTxt("membroAvisos",av);
-setTxt("membroDev",ig.devocional?ig.devocional:"<div class='vazio'>Nenhum devocional ainda</div>");
-var ev="";for(var e=0;e<ig.eventos.length;e++){var d=ig.eventos[e].data.split("-").reverse().join("/");ev+="<div class='item'><b>"+d+" - "+ig.eventos[e].nome+"</b><br>"+ig.eventos[e].det+"</div>";}
-if(!ev){ev="<div class='vazio'>Nenhum evento</div>";}
-setTxt("membroEventos",ev);
-}
-function cadastrarVisitante(){
-var n=getVal("visitNome").trim();var t=getVal("visitTel").trim();
-if(!n){alert("Digite seu nome!");return;}
-db.igrejas[NOME_IGREJA_FIXO].visitantes.push({nome:n,tel:t});
-salvarDB();setVal("visitNome","");setVal("visitTel","");
-alert("Obrigado, "+n+"! O pastor já vai te receber!");
-}
-function enviarPedido(){
-var txt=getVal("pedidoTexto").trim();
-if(!txt){alert("Escreva seu pedido!");return;}
-igreja().pedidos.push({nome:membroAtual||"Membro",texto:txt});
-salvarDB();setVal("pedidoTexto","");alert("Pedido enviado para o pastor!");
-}
+function inicialLetra(n){return n?n.charAt(0).toUpperCase():"?";}
+function htmlFoto(foto,nome,pequena){if(foto&&foto.indexOf("data:image")===0){return "<img src='"+foto+"' class='"+(pequena?"fotoMembroPequena":"fotoMembro")+"'>";}if(pequena){return "<span class='fotoPlaceholderPeq'>"+inicialLetra(nome)+"</span>";}return "<div class='fotoPlaceholder'>"+inicialLetra(nome)+"</div>";}
+function toggleSenha(id,btn){var el=document.getElementById(id);if(!el)return;if(el.type=="password"){el.type="text";btn.innerHTML="🙈";}else{el.type="password";btn.innerHTML="👁️";}}
+function lerFotoCadastro(e){var r=new FileReader();r.onload=function(){fotoCadTemp=r.result;var p=document.getElementById("prevFotoCad");if(p){p.src=r.result;p.style.display="block";}};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}}
+function lerFotoManual(e){var r=new FileReader();r.onload=function(){fotoManualTemp=r.result;};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}}
+function lerFotoEdit(e){var r=new FileReader();r.onload=function(){fotoEditTemp=r.result;var p=document.getElementById("prevFotoEdit");if(p){p.src=r.result;p.style.display="block";}};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}}
+function carregarLogoApp(){var salvo=localStorage.getItem("eklesia_logo_app")||"IMG-20261112-WA8647.jpg";var img=document.getElementById("logoAppImg");var circ=document.getElementById("logoAppCirculo");if(salvo&&img){img.src=salvo;img.style.display="block";if(circ){circ.style.display="none";}}else{if(img){img.style.display="none";}if(circ){circ.style.display="flex";}}}
+function mostrarTopoApp(){var a=document.getElementById("topoApp");if(a){a.style.display="block";}var b=document.getElementById("topoIgreja");if(b){b.style.display="none";}}
+function mostrarTopoIgreja(){var a=document.getElementById("topoApp");if(a){a.style.display="none";}var b=document.getElementById("topoIgreja");if(b){b.style.display="block";}}
+function irPara(t){var telas=["inicio","membros","fin","conteudo","niver","biblia","fotos","igreja"];for(var i=0;i<telas.length;i++){var s=document.getElementById("tela-pastor-"+telas[i]);if(s){s.style.display="none";}var b=document.getElementById("btn-"+telas[i]);if(b){b.className="";}}var alvo=document.getElementById("tela-pastor-"+t);if(alvo){alvo.style.display="block";}var btn=document.getElementById("btn-"+t);if(btn){btn.className="on";}window.scrollTo(0,0);if(t=="biblia"){iniciarBiblia();carregarHinos();}if(t=="fotos"){carregarAlbuns();}}
+function popularSelectMembros(){var ig=igreja();var sel=document.getElementById("membroNomeLogin");if(!sel)return;var copia=ig.membros.slice().sort(function(a,b){return a.nome.localeCompare(b.nome);});var html="<option value=''>Selecione seu nome...</option>";for(var i=0;i<copia.length;i++){html+="<option value='"+copia[i].nome+"'>"+copia[i].nome+"</option>";}sel.innerHTML=html;}
+function mostrarForm(tipo){var ids=["form-pastor","form-membro","form-visitante","form-cadastro-membro"];for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el){el.style.display="none";}}if(!tipo){return;}if(tipo=="membro"){popularSelectMembros();}var alvo=document.getElementById("form-"+tipo);if(alvo){alvo.style.display="block";alvo.scrollIntoView();}}
+function mostrarCadastroMembro(){document.getElementById("form-membro").style.display="none";var f=document.getElementById("form-cadastro-membro");if(f){f.style.display="block";f.scrollIntoView();}}
+function cadastrarMembroNovo(){var n=getVal("cadMembroNome").trim();var tel=getVal("cadMembroTel").trim();var nasc=getVal("cadMembroNasc");var senha=getVal("cadMembroSenha").trim();var batizado=getVal("cadMembroBatizado");if(!n){alert("Digite seu nome completo!");return;}if(!senha){alert("Crie uma senha!");return;}var ig=igreja();for(var i=0;i<ig.membros.length;i++){if(ig.membros[i].nome.toLowerCase()==n.toLowerCase()){alert("Você já está cadastrado! É só entrar como membro!");return;}}for(var j=0;j<ig.pendentes.length;j++){if(ig.pendentes[j].nome.toLowerCase()==n.toLowerCase()){alert("Seu cadastro já foi enviado! Aguarde o pastor aprovar!");return;}}ig.pendentes.push({nome:n,tel:tel,senha:senha,nasc:nasc,batizado:batizado,foto:fotoCadTemp||""});salvarDB();setVal("cadMembroNome","");setVal("cadMembroTel","");setVal("cadMembroNasc","");setVal("cadMembroSenha","");fotoCadTemp="";var p=document.getElementById("prevFotoCad");if(p){p.style.display="none";}alert("Cadastro enviado, "+n+"! Aguarde o pastor aprovar.");mostrarForm('membro');}
+function mostrarHome(){document.getElementById("tela-home").style.display="block";document.getElementById("tela-pastor").style.display="none";document.getElementById("tela-membro").style.display="none";mostrarTopoApp();carregarLogoApp();}
+function entrarPastor(){var senha=getVal("senhaPastorHome").trim();var ig=db.igrejas[NOME_IGREJA_FIXO];if(ig.senha!==senha){alert("Senha do pastor errada!");return;}igrejaAtual=NOME_IGREJA_FIXO;abrirPainelPastor();}
+function abrirPainelPastor(){document.getElementById("tela-home").style.display="none";document.getElementById("tela-membro").style.display="none";document.getElementById("tela-pastor").style.display="block";mostrarTopoIgreja();irPara("inicio");carregar();}
+function entrarMembro(){var ig=db.igrejas[NOME_IGREJA_FIXO];var nomeM=getVal("membroNomeLogin").trim();var senhaM=getVal("membroSenhaLogin").trim();if(!nomeM){alert("Escolha seu nome na lista!");return;}if(!senhaM){alert("Digite sua senha!");return;}var achado=null;for(var i=0;i<ig.membros.length;i++){if(ig.membros[i].nome==nomeM&&ig.membros[i].senha==senhaM){achado=ig.membros[i];}}if(!achado){var pend=false;for(var p=0;p<ig.pendentes.length;p++){if(ig.pendentes[p].nome==nomeM){pend=true;}}if(pend){alert("Seu cadastro ainda está esperando o pastor aprovar!");}else{alert("Senha errada! Clique no olhinho para ver se digitou certo!");}return;}igrejaAtual=NOME_IGREJA_FIXO;membroAtual=achado.nome;document.getElementById("tela-home").style.display="none";document.getElementById("tela-pastor").style.display="none";document.getElementById("tela-membro").style.display="block";mostrarTopoIgreja();setTxt("membroBoas","Olá, "+achado.nome+"!");setTxt("membroIgrejaNome","");setTxt("membroFoto",htmlFoto(achado.foto,achado.nome,false)+"<p style='text-align:center;font-size:13px;color:#555'>Batizado: "+(achado.batizado||"Não")+"</p>");var av="";for(var a=0;a<ig.avisos.length;a++){av+="<div class='caixa'><small>"+ig.avisos[a].data+"</small><br>"+ig.avisos[a].texto+"</div>";}if(!av){av="<div class='vazio'>Nenhum aviso ainda</div>";}setTxt("membroAvisos",av);setTxt("membroDev",ig.devocional?ig.devocional:"<div class='vazio'>Nenhum devocional ainda</div>");var ev="";for(var e=0;e<ig.eventos.length;e++){var d=ig.eventos[e].data.split("-").reverse().join("/");ev+="<div class='item'><b>"+d+" - "+ig.eventos[e].nome+"</b><br>"+ig.eventos[e].det+"</div>";}if(!ev){ev="<div class='vazio'>Nenhum evento</div>";}setTxt("membroEventos",ev);carregarPedidosPublicosMembro();carregarAlbunsMembro();}
+function cadastrarVisitante(){var n=getVal("visitNome").trim();var t=getVal("visitTel").trim();if(!n){alert("Digite seu nome!");return;}db.igrejas[NOME_IGREJA_FIXO].visitantes.push({nome:n,tel:t});salvarDB();setVal("visitNome","");setVal("visitTel","");alert("Obrigado, "+n+"! O pastor já vai te receber!");}
+function enviarPedido(){var txt=getVal("pedidoTexto").trim();if(!txt){alert("Escreva seu pedido!");return;}var vis=getVal("pedidoVisibilidade")||"publico";var conf=confirm("Seu pedido é "+(vis=="privado"?"PRIVADO - só Pastor e ADM vão ver":"PÚBLICO - todos da igreja vão ver e orar")+". Confirma?");if(!conf){return;}igreja().pedidos.push({nome:membroAtual||"Membro",texto:txt,vis:vis,orando:[],data:new Date().toLocaleDateString()});salvarDB();setVal("pedidoTexto","");alert("Pedido enviado!");carregarPedidosPublicosMembro();carregar();}
+function orarPedido(idx){var ig=igreja();if(!ig.pedidos[idx].orando){ig.pedidos[idx].orando=[];}if(ig.pedidos[idx].orando.indexOf(membroAtual)==-1){ig.pedidos[idx].orando.push(membroAtual);}else{alert("Você já está orando por esse pedido!");return;}salvarDB();alert("Você está orando! Deus te abençoe!");carregarPedidosPublicosMembro();carregar();}
+function orarPedidoPastor(idx){var ig=igreja();if(!ig.pedidos[idx].orando){ig.pedidos[idx].orando=[];}var nome="Pastor "+ig.pastor;if(ig.pedidos[idx].orando.indexOf(nome)==-1){ig.pedidos[idx].orando.push(nome);}salvarDB();carregar();}
+function carregarPedidosPublicosMembro(){var ig=igreja();var html="<h3 style='margin-top:12px'>Pedidos Públicos - Ore junto</h3>";var achou=false;for(var i=0;i<ig.pedidos.length;i++){if(ig.pedidos[i].vis!="privado"){achou=true;var q=(ig.pedidos[i].orando||[]).length;html+="<div class='caixa'><b>"+ig.pedidos[i].nome+"</b> - "+ig.pedidos[i].texto+"<br><small>🙏 "+q+" pessoa(s) orando: "+(ig.pedidos[i].orando||[]).join(", ")+"</small><br><button type='button' class='verde pequeno' onclick='orarPedido("+i+")'>🙏 ESTOU ORANDO</button></div>";}}if(!achou){html+="<div class='vazio'>Nenhum pedido público ainda</div>";}setTxt("membroPedidosPublicos",html);}
 function sair(){igrejaAtual=NOME_IGREJA_FIXO;membroAtual="";mostrarHome();}
-function mudarTipo(){
-var tipo=getVal("tipoFin");
-var sel=document.getElementById("catFin");
-var lab=document.getElementById("labelCat");
-var card=document.getElementById("cardLancar");
-var btn=document.getElementById("btnLancar");
-var titulo=document.getElementById("tituloLancar");
-if(tipo=="entrada"){
-if(sel){sel.innerHTML="<option>Dízimo</option><option>Oferta</option><option>Oferta Especial</option><option>Outro</option>";}
-if(lab){lab.innerHTML="Tipo de Entrada:";}
-document.getElementById("blocoEntrada").style.display="block";
-document.getElementById("blocoSaida").style.display="none";
-if(card){card.className="card cardEntrada";}
-if(btn){btn.className="verde";btn.innerHTML="LANÇAR ENTRADA";}
-if(titulo){titulo.innerHTML="Lançar Entrada";}
-}else{
-if(sel){sel.innerHTML="<option>Aluguel</option><option>Energia</option><option>Água</option><option>Material</option><option>Ajuda</option><option>Outro Gasto</option>";}
-if(lab){lab.innerHTML="Tipo de Saída:";}
-document.getElementById("blocoEntrada").style.display="none";
-document.getElementById("blocoSaida").style.display="block";
-if(card){card.className="card cardSaida";}
-if(btn){btn.className="vermelho";btn.innerHTML="LANÇAR SAÍDA";}
-if(titulo){titulo.innerHTML="Lançar Saída";}
-var html="<option value=''>Quem pagou?</option>";
-html+="<option value='Pastor'>Pastor</option>";
-html+="<option value='Tesoureiro'>Tesoureiro</option>";
-html+="<option value='ADM'>ADM</option>";
-setTxt("quemPagou",html);
-}
-}
-function verNovo(){
-var v=getVal("quemFin");
-document.getElementById("caixaNovo").style.display=(v=="NOVO")?"block":"none";
-}
-function lancarFin(){
-try{
-var ig=igreja();
-var tipo=getVal("tipoFin");var cat=getVal("catFin");var forma=getVal("formaFin");
-var valorTxt=getVal("valorFin").replace(",",".");
-var valor=parseFloat(valorTxt)||0;var desc=getVal("descFin")||cat;
-if(!valor){alert("Digite o valor! Ex: 100");return;}
-var quem="";
-if(tipo=="entrada"){
-quem=getVal("quemFin");
-if(quem=="NOVO"){
-quem=getVal("novoNomeFin").trim();
-if(!quem){alert("Digite o nome!");return;}
-if(document.getElementById("querCadastrar")&&document.getElementById("querCadastrar").checked){
-var ja=false;for(var a=0;a<ig.membros.length;a++){if(ig.membros[a].nome==quem){ja=true;}}
-if(!ja){ig.membros.push({nome:quem,tel:"",senha:"",nasc:"",batizado:"Não",foto:""});}
-}
-}
-if(!quem){alert("Escolha quem doou!");return;}
-}else{
-quem=getVal("quemPagou");
-var paraQuem=getVal("paraQuem").trim();
-if(!quem){quem="Tesoureiro";}
-if(!paraQuem){paraQuem=cat;}
-quem=quem+" pagou para "+paraQuem;
-}
-var hoje=new Date();
-ig.financas.push({tipo:tipo,cat:cat,quem:quem,forma:forma,valor:valor,desc:desc,data:new Date().toLocaleDateString(),mes:hoje.getMonth(),ano:hoje.getFullYear()});
-salvarDB();
-setVal("valorFin","");setVal("descFin","");setVal("novoNomeFin","");setVal("paraQuem","");
-carregar();alert("Lançado e salvo no relatório!");
-}catch(e){alert("Erro ao lançar: "+e.message);}
-}
-function cadastrarManual(){
-var ig=igreja();
-var n=getVal("novoMembro").trim();var tel=getVal("novoTel").trim();var sen=getVal("novoSenha").trim();var nasc=getVal("novoNasc");var bat=getVal("novoBatizado");
-if(!n){alert("Digite o nome!");return;}
-if(!sen){alert("Digite a senha!");return;}
-ig.membros.push({nome:n,tel:tel,senha:sen,nasc:nasc,batizado:bat||"Não",foto:fotoManualTemp||""});
-salvarDB();
-setVal("novoMembro","");setVal("novoTel","");setVal("novoSenha","");setVal("novoNasc","");fotoManualTemp="";
-carregar();alert("Membro "+n+" cadastrado!");
-}
-function aprovar(i){
-var ig=igreja();ig.membros.push(ig.pendentes[i]);ig.pendentes.splice(i,1);salvarDB();carregar();alert("Aceito!");
-}
-function rejeitar(i){
-var ig=igreja();ig.pendentes.splice(i,1);salvarDB();carregar();
-}
-function verMembro(idx){
-var ig=igreja();
-var copia=[];for(var i=0;i<ig.membros.length;i++){copia.push({m:ig.membros[i],orig:i});}
-copia.sort(function(a,b){return a.m.nome.localeCompare(b.m.nome);});
-var item=copia[idx];if(!item){return;}
-var m=item.m;fotoEditTemp="";
-var ehAdm=(ig.adm==m.nome);var ehTes=(ig.tesoureiro==m.nome);
-var nasc=m.nasc?m.nasc.split("-").reverse().join("/"):"Não informado";
-var batTxt=m.batizado||"Não";
-var html="<div class='detalhe'><div class='perfilFoto'>"+htmlFoto(m.foto,m.nome,false)+"</div>";
-html+="<div class='perfilNome'>"+m.nome+"</div>";
-html+="<div class='perfilInfo'>Celular: <b>"+(m.tel||"Sem celular")+"</b><br>Nascimento: <b>"+nasc+"</b><br>Batizado: <b>"+batTxt+"</b><br>Senha: <b>"+(m.senha||"Sem senha")+"</b></div>";
-html+="<div class='perfilForm'><label>Trocar foto:</label><input type='file' accept='image/*' onchange='lerFotoEdit(event)'><img id='prevFotoEdit' src='"+(m.foto||"")+"' style='width:80px;height:80px;border-radius:50%;object-fit:cover;margin:8px auto;display:block;"+(m.foto?"":"display:none")+"'>";
-html+="<label>Editar celular:</label><input id='editTel' value='"+(m.tel||"")+"'>";
-html+="<label>Data de nascimento:</label><input id='editNasc' type='date' value='"+(m.nasc||"")+"'>";
-html+="<label>É batizado?</label><select id='editBatizado'><option value='Não' "+(batTxt!="Sim"?"selected":"")+">Não - Ainda não é batizado</option><option value='Sim' "+(batTxt=="Sim"?"selected":"")+">Sim - Já é batizado</option></select>";
-html+="<label>Nova senha:</label><input id='novaSenhaMembro' placeholder='Nova senha'></div>";
-html+="<button type='button' class='verde' onclick='salvarMembro("+item.orig+")'>SALVAR ALTERAÇÕES</button>";
-if(!ehAdm){html+="<button type='button' class='dourado' onclick='tornarADM(\""+m.nome.replace(/\"/g,"")+"\")'>TORNAR ADM</button>";}else{html+="<button type='button' class='vermelho' onclick='removerADM()'>REMOVER ADM</button>";}
-if(!ehTes){html+="<button type='button' class='dourado' onclick='tornarTesoureiro(\""+m.nome.replace(/\"/g,"")+"\")'>TORNAR TESOUREIRO</button>";}else{html+="<button type='button' class='vermelho' onclick='removerTesoureiro()'>REMOVER TESOUREIRO</button>";}
-html+="<button type='button' class='vermelho' onclick='excluirMembro("+item.orig+")'>EXCLUIR MEMBRO</button>";
-html+="<button type='button' class='cinza' onclick='document.getElementById(\"detalheMembro\").innerHTML=\"\"'>FECHAR</button></div>";
-setTxt("detalheMembro",html);
-}
-function salvarMembro(orig){
-var ig=igreja();ig.membros[orig].tel=getVal("editTel");ig.membros[orig].nasc=getVal("editNasc");ig.membros[orig].batizado=getVal("editBatizado");
-if(fotoEditTemp){ig.membros[orig].foto=fotoEditTemp;fotoEditTemp="";}
-var nova=getVal("novaSenhaMembro").trim();if(nova){ig.membros[orig].senha=nova;alert("Nova senha: "+nova);}
-salvarDB();carregar();alert("Salvo!");
-}
+function mudarTipo(){var tipo=getVal("tipoFin");var sel=document.getElementById("catFin");var lab=document.getElementById("labelCat");var card=document.getElementById("cardLancar");var btn=document.getElementById("btnLancar");var titulo=document.getElementById("tituloLancar");if(tipo=="entrada"){if(sel){sel.innerHTML="<option>Dízimo</option><option>Oferta</option><option>Oferta Especial</option><option>Outro</option>";}if(lab){lab.innerHTML="Tipo de Entrada:";}document.getElementById("blocoEntrada").style.display="block";document.getElementById("blocoSaida").style.display="none";if(card){card.className="card cardEntrada";}if(btn){btn.className="verde";btn.innerHTML="LANÇAR ENTRADA";}if(titulo){titulo.innerHTML="Lançar Entrada";}}else{if(sel){sel.innerHTML="<option>Aluguel</option><option>Energia</option><option>Água</option><option>Material</option><option>Ajuda</option><option>Outro Gasto</option>";}if(lab){lab.innerHTML="Tipo de Saída:";}document.getElementById("blocoEntrada").style.display="none";document.getElementById("blocoSaida").style.display="block";if(card){card.className="card cardSaida";}if(btn){btn.className="vermelho";btn.innerHTML="LANÇAR SAÍDA";}if(titulo){titulo.innerHTML="Lançar Saída";}var html="<option value=''>Quem pagou?</option>";html+="<option value='Pastor'>Pastor</option>";html+="<option value='Tesoureiro'>Tesoureiro</option>";html+="<option value='ADM'>ADM</option>";setTxt("quemPagou",html);}}
+function verNovo(){var v=getVal("quemFin");document.getElementById("caixaNovo").style.display=(v=="NOVO")?"block":"none";}
+function lancarFin(){try{var ig=igreja();var tipo=getVal("tipoFin");var cat=getVal("catFin");var forma=getVal("formaFin");var valorTxt=getVal("valorFin").replace(",",".");var valor=parseFloat(valorTxt)||0;var desc=getVal("descFin")||cat;if(!valor){alert("Digite o valor! Ex: 100");return;}var quem="";if(tipo=="entrada"){quem=getVal("quemFin");if(quem=="NOVO"){quem=getVal("novoNomeFin").trim();if(!quem){alert("Digite o nome!");return;}if(document.getElementById("querCadastrar")&&document.getElementById("querCadastrar").checked){var ja=false;for(var a=0;a<ig.membros.length;a++){if(ig.membros[a].nome==quem){ja=true;}}if(!ja){ig.membros.push({nome:quem,tel:"",senha:"",nasc:"",batizado:"Não",foto:""});}}}if(!quem){alert("Escolha quem doou!");return;}}else{quem=getVal("quemPagou");var paraQuem=getVal("paraQuem").trim();if(!quem){quem="Tesoureiro";}if(!paraQuem){paraQuem=cat;}quem=quem+" pagou para "+paraQuem;}var hoje=new Date();ig.financas.push({tipo:tipo,cat:cat,quem:quem,forma:forma,valor:valor,desc:desc,data:new Date().toLocaleDateString(),mes:hoje.getMonth(),ano:hoje.getFullYear()});salvarDB();setVal("valorFin","");setVal("descFin","");setVal("novoNomeFin","");setVal("paraQuem","");carregar();alert("Lançado e salvo!");}catch(e){alert("Erro: "+e.message);}}
+function cadastrarManual(){var ig=igreja();var n=getVal("novoMembro").trim();var tel=getVal("novoTel").trim();var sen=getVal("novoSenha").trim();var nasc=getVal("novoNasc");var bat=getVal("novoBatizado");if(!n){alert("Digite o nome!");return;}if(!sen){alert("Digite a senha!");return;}ig.membros.push({nome:n,tel:tel,senha:sen,nasc:nasc,batizado:bat||"Não",foto:fotoManualTemp||""});salvarDB();setVal("novoMembro","");setVal("novoTel","");setVal("novoSenha","");setVal("novoNasc","");fotoManualTemp="";carregar();alert("Membro "+n+" cadastrado!");}
+function aprovar(i){var ig=igreja();ig.membros.push(ig.pendentes[i]);ig.pendentes.splice(i,1);salvarDB();carregar();alert("Aceito!");}
+function rejeitar(i){var ig=igreja();ig.pendentes.splice(i,1);salvarDB();carregar();}
+function verMembro(idx){var ig=igreja();var copia=[];for(var i=0;i<ig.membros.length;i++){copia.push({m:ig.membros[i],orig:i});}copia.sort(function(a,b){return a.m.nome.localeCompare(b.m.nome);});var item=copia[idx];if(!item){return;}var m=item.m;fotoEditTemp="";var ehAdm=(ig.adm==m.nome);var ehTes=(ig.tesoureiro==m.nome);var nasc=m.nasc?m.nasc.split("-").reverse().join("/"):"Não informado";var batTxt=m.batizado||"Não";var html="<div class='detalhe'><div class='perfilFoto'>"+htmlFoto(m.foto,m.nome,false)+"</div>";html+="<div class='perfilNome'>"+m.nome+"</div>";html+="<div class='perfilInfo'>Celular: <b>"+(m.tel||"Sem celular")+"</b><br>Nascimento: <b>"+nasc+"</b><br>Batizado: <b>"+batTxt+"</b><br>Senha: <b>"+(m.senha||"Sem senha")+"</b></div>";html+="<div class='perfilForm'><label>Trocar foto:</label><input type='file' accept='image/*' onchange='lerFotoEdit(event)'><img id='prevFotoEdit' src='"+(m.foto||"")+"' style='width:80px;height:80px;border-radius:50%;object-fit:cover;margin:8px auto;display:block;"+(m.foto?"":"display:none")+"'>";html+="<label>Editar celular:</label><input id='editTel' value='"+(m.tel||"")+"'>";html+="<label>Data de nascimento:</label><input id='editNasc' type='date' value='"+(m.nasc||"")+"'>";html+="<label>É batizado?</label><select id='editBatizado'><option value='Não' "+(batTxt!="Sim"?"selected":"")+">Não - Ainda não é batizado</option><option value='Sim' "+(batTxt=="Sim"?"selected":"")+">Sim - Já é batizado</option></select>";html+="<label>Nova senha:</label><input id='novaSenhaMembro' placeholder='Nova senha'></div>";html+="<button type='button' class='verde' onclick='salvarMembro("+item.orig+")'>SALVAR ALTERAÇÕES</button>";if(!ehAdm){html+="<button type='button' class='dourado' onclick='tornarADM(\""+m.nome.replace(/\"/g,"")+"\")'>TORNAR ADM</button>";}else{html+="<button type='button' class='vermelho' onclick='removerADM()'>REMOVER ADM</button>";}if(!ehTes){html+="<button type='button' class='dourado' onclick='tornarTesoureiro(\""+m.nome.replace(/\"/g,"")+"\")'>TORNAR TESOUREIRO</button>";}else{html+="<button type='button' class='vermelho' onclick='removerTesoureiro()'>REMOVER TESOUREIRO</button>";}html+="<button type='button' class='vermelho' onclick='excluirMembro("+item.orig+")'>EXCLUIR MEMBRO</button>";html+="<button type='button' class='cinza' onclick='document.getElementById(\"detalheMembro\").innerHTML=\"\"'>FECHAR</button></div>";setTxt("detalheMembro",html);}
+function salvarMembro(orig){var ig=igreja();ig.membros[orig].tel=getVal("editTel");ig.membros[orig].nasc=getVal("editNasc");ig.membros[orig].batizado=getVal("editBatizado");if(fotoEditTemp){ig.membros[orig].foto=fotoEditTemp;fotoEditTemp="";}var nova=getVal("novaSenhaMembro").trim();if(nova){ig.membros[orig].senha=nova;alert("Nova senha: "+nova);}salvarDB();carregar();alert("Salvo!");}
 function excluirMembro(orig){if(!confirm("Excluir esse membro?")){return;}igreja().membros.splice(orig,1);salvarDB();carregar();}
 function tornarADM(nome){igreja().adm=nome;salvarDB();carregar();alert(nome+" agora é ADM!");}
 function removerADM(){igreja().adm="";salvarDB();carregar();alert("ADM removido!");}
@@ -423,213 +223,35 @@ function salvarADM(){var n=getVal("selectADM");if(!n){alert("Escolha um membro!"
 function tornarTesoureiro(nome){igreja().tesoureiro=nome;salvarDB();carregar();alert(nome+" agora é Tesoureiro!");}
 function removerTesoureiro(){igreja().tesoureiro="";salvarDB();carregar();alert("Tesoureiro removido!");}
 function salvarTesoureiro(){var n=getVal("selectTesoureiro");if(!n){alert("Escolha um membro!");return;}tornarTesoureiro(n);}
-function salvarPastor(){
-var ig=igreja();var n=getVal("meuNome").trim();if(!n){alert("Digite seu nome!");return;}
-ig.pastor=n;ig.pastorTel=getVal("meuTel").trim();ig.senha=getVal("minhaSenha").trim();salvarDB();carregar();alert("Salvo!");
-}
-function salvarIgreja(){
-var ig=igreja();ig.endereco=getVal("endIgreja");ig.telefone=getVal("telIgreja");ig.pix=getVal("pixIgreja");salvarDB();alert("Dados da igreja salvos!");carregar();
-}
-function trocarLogo(e){
-var r=new FileReader();
-r.onload=function(){igreja().logo=r.result;salvarDB();var l=document.getElementById("logoTop");if(l){l.src=r.result;l.style.display="block";}alert("Logo trocada!");};
-r.readAsDataURL(e.target.files[0]);
-}
-function enviarAviso(){
-var ig=igreja();var txt=getVal("aviso").trim();if(!txt){alert("Escreva o aviso!");return;}
-ig.avisos.unshift({texto:txt,data:new Date().toLocaleDateString()+" "+new Date().toLocaleTimeString()});
-salvarDB();setVal("aviso","");carregar();alert("Aviso enviado!");
-}
+function salvarPastor(){var ig=igreja();var n=getVal("meuNome").trim();if(!n){alert("Digite seu nome!");return;}ig.pastor=n;ig.pastorTel=getVal("meuTel").trim();ig.senha=getVal("minhaSenha").trim();salvarDB();carregar();alert("Salvo!");}
+function salvarIgreja(){var ig=igreja();ig.endereco=getVal("endIgreja");ig.telefone=getVal("telIgreja");ig.pix=getVal("pixIgreja");salvarDB();alert("Dados da igreja salvos!");carregar();}
+function trocarLogo(e){var r=new FileReader();r.onload=function(){igreja().logo=r.result;salvarDB();var l=document.getElementById("logoTop");if(l){l.src=r.result;l.style.display="block";}alert("Logo trocada!");};r.readAsDataURL(e.target.files[0]);}
+function enviarAviso(){var ig=igreja();var txt=getVal("aviso").trim();if(!txt){alert("Escreva o aviso!");return;}ig.avisos.unshift({texto:txt,data:new Date().toLocaleDateString()+" "+new Date().toLocaleTimeString()});salvarDB();setVal("aviso","");carregar();alert("Aviso enviado!");}
 function apagarAviso(i){igreja().avisos.splice(i,1);salvarDB();carregar();}
 function postarDev(){igreja().devocional=getVal("devocional");salvarDB();alert("Devocional postado!");}
-function addEvento(){
-var ig=igreja();
-var d=getVal("dataEvento");var n=getVal("nomeEvento").trim();var det=getVal("detEvento");var rep=getVal("repetirEvento");
-var editIdx=parseInt(getVal("editandoEvento")||"-1");
-if(!d||!n){alert("Escolha a data e o nome!");return;}
-if(editIdx>=0){
-ig.eventos[editIdx]={data:d, nome:n, det:det};
-salvarDB();cancelarEdicaoEvento();carregar();alert("Evento editado!");return;
-}
-var datas=[d];
-var base=new Date(d+"T12:00:00");
-if(rep=="semana4"||rep=="semana8"){
-var qtd=rep=="semana4"?4:8;
-for(var i=1;i<qtd;i++){var nd=new Date(base);nd.setDate(nd.getDate()+7*i);datas.push(nd.toISOString().split("T")[0]);}
-}
-if(rep=="mes3"){
-for(var j=1;j<3;j++){var nd2=new Date(base);nd2.setMonth(nd2.getMonth()+j);datas.push(nd2.toISOString().split("T")[0]);}
-}
-if(rep=="domingo4"){
-var prox=new Date(base);while(prox.getDay()!=0){prox.setDate(prox.getDate()+1);}
-datas=[prox.toISOString().split("T")[0]];
-for(var k=1;k<4;k++){var nd3=new Date(prox);nd3.setDate(nd3.getDate()+7*k);datas.push(nd3.toISOString().split("T")[0]);}
-}
-for(var x=0;x<datas.length;x++){ig.eventos.push({data:datas[x], nome:n, det:det});}
-ig.eventos.sort(function(a,b){return a.data.localeCompare(b.data);});
-salvarDB();setVal("nomeEvento","");setVal("detEvento","");carregar();alert("Evento adicionado! "+datas.length+" data(s)!");
-}
-function editarEvento(i){
-var e=igreja().eventos[i];if(!e){return;}
-setVal("dataEvento",e.data);setVal("nomeEvento",e.nome);setVal("detEvento",e.det);setVal("editandoEvento",i);
-setTxt("btnSalvarEvento","SALVAR EDIÇÃO");
-document.getElementById("btnCancelarEdicao").style.display="block";
-setVal("repetirEvento","0");irPara("conteudo");
-}
-function cancelarEdicaoEvento(){
-setVal("editandoEvento","-1");setVal("nomeEvento","");setVal("detEvento","");setVal("dataEvento","");
-setTxt("btnSalvarEvento","ADICIONAR EVENTO");
-document.getElementById("btnCancelarEdicao").style.display="none";
-}
-function apagarEvento(i){if(!confirm("Excluir esse evento?")){return;}igreja().eventos.splice(i,1);salvarDB();carregar();}
-function enviarParabens(nome,tel){
-var limpo=(tel||"").replace(/\D/g,"");
-if(!limpo){alert("Sem celular cadastrado!");return;}
-var msg="Feliz Aniversário, "+nome+"! Que Deus te abençoe muito! Igreja Batista Transformação - Pastor "+igreja().pastor;
-window.open("https://wa.me/55"+limpo+"?text="+encodeURIComponent(msg),"_blank");
-}
-function carregar(){
-try{
-if(!igrejaAtual||!igreja()){return;}
-var ig=igreja();
-var filtroMes=getVal("filtroMes")||"todos";
-var nomesMes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-var finFil=[];
-for(var ff=0;ff<ig.financas.length;ff++){
-if(filtroMes=="todos"){finFil.push(ig.financas[ff]);}
-else{
-var mm=ig.financas[ff].mes;
-if(mm===undefined){var pp=ig.financas[ff].data.split("/");if(pp.length==3){mm=parseInt(pp[1])-1;}}
-if(String(mm)==filtroMes){finFil.push(ig.financas[ff]);}
-}
-}
-var entr=0,said=0,pix=0,din=0;
-for(var i=0;i<finFil.length;i++){
-if(finFil[i].tipo=="entrada"){entr+=finFil[i].valor;}else{said+=finFil[i].valor;}
-if(finFil[i].forma=="PIX"){pix+=finFil[i].valor;}else{din+=finFil[i].valor;}
-}
-var saldo=entr-said;
-setTxt("olaPastor",ig.pastor);
-setTxt("admInfo",ig.adm?"Seu ADM: "+ig.adm:"");
-setTxt("tesInfo",ig.tesoureiro?"Tesoureiro: "+ig.tesoureiro:"");
-setTxt("tituloMes",filtroMes=="todos"?"Todos os Meses":nomesMes[parseInt(filtroMes)]);
-setTxt("nAprov",ig.membros.length);setTxt("nPend",ig.pendentes.length);setTxt("nSaldo","R$ "+saldo);
-setTxt("nEntr","R$ "+entr);setTxt("nSaida","R$ "+said);
-setTxt("totalEntr","R$ "+entr);setTxt("totalSaida","R$ "+said);setTxt("totalSaldo","R$ "+saldo);
-setTxt("totalPix","R$ "+pix);setTxt("totalDin","R$ "+din);
-var ana="Análise: ";
-if(entr==0&&said==0){ana+="Nenhum lançamento ainda.";}
-else if(saldo<0){ana+="Cuidado! Gastou mais do que entrou!";}
-else if(pix>din){ana+="Maioria via PIX.";}
-else{ana+="Maioria em Dinheiro.";}
-setTxt("analise",ana);
-setVal("nomeIgreja",igrejaAtual);setVal("meuNome",ig.pastor);
-setVal("meuTel",ig.pastorTel||"");setVal("minhaSenha",ig.senha||"");
-setVal("endIgreja",ig.endereco||"");setVal("telIgreja",ig.telefone||"");setVal("pixIgreja",ig.pix||"");
-setTxt("admAtual",ig.adm?"<div class='caixa'>ADM atual: <b>"+ig.adm+"</b></div>":"<div class='vazio'>Nenhum ADM ainda</div>");
-setTxt("tesAtual",ig.tesoureiro?"<div class='caixa'>Tesoureiro atual: <b>"+ig.tesoureiro+"</b></div>":"<div class='vazio'>Nenhum Tesoureiro ainda</div>");
-if(ig.logo){var l=document.getElementById("logoTop");if(l){l.src=ig.logo;l.style.display="block";}}
-var hoje=new Date();var mesAtual=hoje.getMonth();var diaHoje=hoje.getDate();
-var mesEl=document.getElementById("mesNiver");
-if(mesEl&&!mesEl.dataset.ok){mesEl.value=mesAtual;mesEl.dataset.ok="1";}
-var mesSel=parseInt(getVal("mesNiver")||mesAtual);
-var busca=(getVal("buscaMembro")||"").toLowerCase();
-var copia=[];for(var si=0;si<ig.membros.length;si++){copia.push({m:ig.membros[si],orig:si});}
-copia.sort(function(a,b){return a.m.nome.localeCompare(b.m.nome);});
-var txtAprov="";var contNiverMes=0;var listaNiver=[];
-for(var k=0;k<copia.length;k++){
-var mmm=copia[k].m;
-if(mmm.nasc){
-var partes=mmm.nasc.split("-");var mesN=parseInt(partes[1])-1;var diaN=parseInt(partes[2]);
-if(mesN==mesAtual){contNiverMes++;}
-listaNiver.push({nome:mmm.nome,dia:diaN,mes:mesN,tel:mmm.tel||"",foto:mmm.foto||""});
-}
-if(busca&&mmm.nome.toLowerCase().indexOf(busca)==-1){continue;}
-var bat2=mmm.batizado||"Não";
-txtAprov+="<div class='membroLinha' onclick='verMembro("+k+")'>"+htmlFoto(mmm.foto,mmm.nome,true)+"<div class='mInfo'><div class='mNome'>"+mmm.nome+"</div><div class='mSub'>"+(mmm.tel||"Sem celular")+" • Batizado: "+bat2+" • VER DETALHES ›</div></div></div>";
-}
-if(!txtAprov){txtAprov="<div class='vazio'>Nenhum membro</div>";}
-setTxt("listaAprov",txtAprov);setTxt("nNiverMes",contNiverMes);
-listaNiver.sort(function(a,b){if(a.mes!=b.mes){return a.mes-b.mes;}return a.dia-b.dia;});
-var txtNiver="";
-for(var ni=0;ni<listaNiver.length;ni++){
-var it=listaNiver[ni];if(it.mes!=mesSel){continue;}
-var ehHoje=(it.mes==mesAtual&&it.dia==diaHoje);
-var cls=ehHoje?"niverCard hojeCard":"niverCard";
-var titulo=ehHoje?"HOJE É O DIA!":""+it.dia+"/"+(it.mes+1);
-var msgNiver="Feliz Aniversário, "+it.nome+"! Que Deus te abençoe grandemente! Você é muito especial para nossa igreja!";
-if(ehHoje){msgNiver="HOJE É SEU DIA, "+it.nome.toUpperCase()+"! Parabéns! Toda a igreja está celebrando você hoje!";}
-txtNiver+="<div class='"+cls+"'>"+htmlFoto(it.foto,it.nome,false)+"<h2>"+it.nome+"</h2><p><b>"+titulo+"</b></p><div style='font-style:italic;color:#555;margin:10px 0'>"+msgNiver+"</div><button type='button' class='rosa' onclick='enviarParabens(\""+it.nome.replace(/\"/g,"")+"\",\""+(it.tel||"")+"\")'>ENVIAR PARABÉNS NO WHATSAPP</button></div>";
-}
-if(!txtNiver){txtNiver="<div class='vazio'>Nenhum aniversariante nesse mês</div>";}
-setTxt("listaNiver",txtNiver);
-var prox="";var cont=0;
-for(var pi=0;pi<listaNiver.length&&cont<3;pi++){
-var pp=listaNiver[pi];
-if(pp.mes>mesAtual||(pp.mes==mesAtual&&pp.dia>=diaHoje)){
-prox+="<div class='niverCard'>"+htmlFoto(pp.foto,pp.nome,false)+"<b>"+pp.dia+"/"+(pp.mes+1)+" - "+pp.nome+"</b><br><button type='button' class='rosa' onclick='enviarParabens(\""+pp.nome.replace(/\"/g,"")+"\",\""+(pp.tel||"")+"\")'>ENVIAR PARABÉNS</button></div>";cont++;
-}
-}
-if(!prox){prox="<div class='vazio'>Nenhum aniversário próximo</div>";}
-setTxt("niverResumo",prox);
-var sel=document.getElementById("quemFin");
-if(sel){
-var html="<option value=''>Escolha um membro...</option>";
-for(var m=0;m<copia.length;m++){html+="<option value='"+copia[m].m.nome+"'>"+copia[m].m.nome+"</option>";}
-html+="<option value='NOVO'>+ Nome novo - primeira vez</option>";sel.innerHTML=html;
-}
-var selADM=document.getElementById("selectADM");
-if(selADM){
-var htmlADM="<option value=''>Escolha um membro...</option>";
-for(var ma=0;ma<copia.length;ma++){htmlADM+="<option value='"+copia[ma].m.nome+"'>"+copia[ma].m.nome+"</option>";}
-selADM.innerHTML=htmlADM;
-}
-var selTes=document.getElementById("selectTesoureiro");
-if(selTes){
-var htmlTes="<option value=''>Escolha um membro...</option>";
-for(var mt=0;mt<copia.length;mt++){htmlTes+="<option value='"+copia[mt].m.nome+"'>"+copia[mt].m.nome+"</option>";}
-selTes.innerHTML=htmlTes;
-}
-var txtPend="";
-for(var j=0;j<ig.pendentes.length;j++){
-var pj=ig.pendentes[j];
-txtPend+="<div class='membroLinha'>"+htmlFoto(pj.foto,pj.nome,true)+"<div class='mInfo'><div class='mNome'>"+pj.nome+"</div><div class='mSub'>Batizado: "+(pj.batizado||"Não")+"</div></div><div><button type='button' class='verde' style='width:auto;padding:8px 14px' onclick='aprovar("+j+")'>Aceitar</button> <button type='button' class='vermelho' style='width:auto;padding:8px 14px' onclick='rejeitar("+j+")'>Recusar</button></div></div>";
-}
-if(!txtPend){txtPend="<div class='vazio'>Nenhum pedido</div>";}
-setTxt("pendResumo",txtPend);setTxt("listaPend",txtPend);
-var txtPed="";
-for(var p=0;p<ig.pedidos.length;p++){txtPed+="<div class='item'><b>"+ig.pedidos[p].nome+"</b><br>"+ig.pedidos[p].texto+"</div>";}
-if(!txtPed){txtPed="<div class='vazio'>Nenhum pedido</div>";}
-setTxt("listaPedidos",txtPed);setTxt("pedResumo",txtPed);
-var txtV="";
-for(var v=0;v<ig.visitantes.length;v++){txtV+="<div class='item'><b>"+ig.visitantes[v].nome+"</b></div>";}
-if(!txtV){txtV="<div class='vazio'>Nenhum visitante</div>";}
-setTxt("listaVisit",txtV);
-var txtF="";
-for(var f=finFil.length-1;f>=0;f--){
-var cor=finFil[f].tipo=="entrada"?"verdeTxt":"vermTxt";
-var sinal=finFil[f].tipo=="entrada"?"+":"-";
-txtF+="<div class='item'><b class='"+cor+"'>"+sinal+" R$ "+finFil[f].valor+"</b> - "+finFil[f].cat+"<br><span style='font-size:12px'>"+finFil[f].quem+" | "+finFil[f].forma+" | "+finFil[f].desc+" | "+finFil[f].data+"</span></div>";
-}
-if(!txtF){txtF="<div class='vazio'>Nenhum lançamento nesse mês</div>";}
-setTxt("listaFin",txtF);
-var txtEv="";
-for(var e=0;e<ig.eventos.length;e++){
-var d=ig.eventos[e].data.split("-").reverse().join("/");
-txtEv+="<div class='item'><b>"+d+" - "+ig.eventos[e].nome+"</b><br>"+ig.eventos[e].det+"<br><button type='button' style='width:auto;padding:6px 12px' onclick='editarEvento("+e+")'>EDITAR</button> <button type='button' class='vermelho' style='width:auto;padding:6px 12px' onclick='apagarEvento("+e+")'>Excluir</button></div>";
-}
-if(!txtEv){txtEv="<div class='vazio'>Nenhum evento</div>";}
-setTxt("listaEventos",txtEv);
-var txtHist="";
-for(var h=0;h<ig.avisos.length;h++){
-txtHist+="<div class='item'><small>"+ig.avisos[h].data+"</small><br>"+ig.avisos[h].texto+"<br><button type='button' class='vermelho' style='width:auto;padding:5px 10px' onclick='apagarAviso("+h+")'>Apagar</button></div>";
-}
-if(!txtHist){txtHist="<div class='vazio'>Nenhum aviso ainda</div>";}
-setTxt("histAvisos",txtHist);
-}catch(e){console.log("Erro carregar: "+e.message);}
-}
-mostrarHome();
-mudarTipo();
+function salvarEventoEscolha(modo){var ig=igreja();var d=getVal("dataEvento");var n=getVal("nomeEvento").trim();var det=getVal("detEvento");var rep=getVal("repetirEvento");var editIdx=parseInt(getVal("editandoEvento")||"-1");var grupo=getVal("editandoGrupo");if(!d||!n){alert("Escolha a data e o nome!");return;}if(editIdx>=0){if(modo=="todos"&&grupo){for(var gi=0;gi<ig.eventos.length;gi++){if(ig.eventos[gi].grupo==grupo){ig.eventos[gi].nome=n;ig.eventos[gi].det=det;}}alert("Todos os eventos do grupo foram editados!");}else{ig.eventos[editIdx]={data:d,nome:n,det:det,grupo:grupo||""};alert("Só este evento foi editado!");}salvarDB();cancelarEdicaoEvento();carregar();return;}var datas=[d];var base=new Date(d+"T12:00:00");if(rep=="semana4"||rep=="semana8"){var qtd=rep=="semana4"?4:8;for(var i=1;i<qtd;i++){var nd=new Date(base);nd.setDate(nd.getDate()+7*i);datas.push(nd.toISOString().split("T")[0]);}}if(rep=="mes3"){for(var j=1;j<3;j++){var nd2=new Date(base);nd2.setMonth(nd2.getMonth()+j);datas.push(nd2.toISOString().split("T")[0]);}}if(rep=="domingo4"){var prox=new Date(base);while(prox.getDay()!=0){prox.setDate(prox.getDate()+1);}datas=[prox.toISOString().split("T")[0]];for(var k=1;k<4;k++){var nd3=new Date(prox);nd3.setDate(nd3.getDate()+7*k);datas.push(nd3.toISOString().split("T")[0]);}}var novoGrupo="g"+Date.now();if(datas.length==1){novoGrupo="";}for(var x=0;x<datas.length;x++){ig.eventos.push({data:datas[x],nome:n,det:det,grupo:novoGrupo});}ig.eventos.sort(function(a,b){return a.data.localeCompare(b.data);});salvarDB();setVal("nomeEvento","");setVal("detEvento","");carregar();alert("Evento adicionado! "+datas.length+" data(s)!");}
+function addEvento(){salvarEventoEscolha('um');}
+function editarEvento(i){var e=igreja().eventos[i];if(!e){return;}setVal("dataEvento",e.data);setVal("nomeEvento",e.nome);setVal("detEvento",e.det);setVal("editandoEvento",i);setVal("editandoGrupo",e.grupo||"");setTxt("btnSalvarEvento","SALVAR SÓ ESTE EVENTO");var btnTodos=document.getElementById("btnSalvarEventoTodos");if(e.grupo&&btnTodos){btnTodos.style.display="block";setTxt("ajudaEditarEvento","Esse evento faz parte de um grupo que repete. Escolha: editar só este dia ou todos os dias do grupo.");}else{if(btnTodos){btnTodos.style.display="none";}setTxt("ajudaEditarEvento","Evento único.");}document.getElementById("btnCancelarEdicao").style.display="block";setVal("repetirEvento","0");irPara("conteudo");}
+function cancelarEdicaoEvento(){setVal("editandoEvento","-1");setVal("editandoGrupo","");setVal("nomeEvento","");setVal("detEvento","");setVal("dataEvento","");setTxt("btnSalvarEvento","SALVAR SÓ ESTE EVENTO");document.getElementById("btnSalvarEventoTodos").style.display="none";setTxt("ajudaEditarEvento","");document.getElementById("btnCancelarEdicao").style.display="none";}
+function apagarEvento(i){var e=igreja().eventos[i];if(e&&e.grupo){if(confirm("Esse evento repete. Quer apagar TODOS do grupo? Clique OK para todos, Cancelar para apagar só este.")){igreja().eventos=igreja().eventos.filter(function(ev){return ev.grupo!=e.grupo;});}else{igreja().eventos.splice(i,1);}}else{if(!confirm("Excluir esse evento?")){return;}igreja().eventos.splice(i,1);}salvarDB();carregar();}
+function enviarParabens(nome,tel){var limpo=(tel||"").replace(/\D/g,"");if(!limpo){alert("Sem celular cadastrado!");return;}var msg="Feliz Aniversário, "+nome+"! Que Deus te abençoe muito! Igreja Batista Transformação - Pastor "+igreja().pastor;window.open("https://wa.me/55"+limpo+"?text="+encodeURIComponent(msg),"_blank");}
+function iniciarBiblia(){var sel=document.getElementById("livroBiblia");if(!sel)return;if(sel.options.length>1){return;}var html="";for(var i=0;i<LIVROS.length;i++){html+="<option value='"+LIVROS[i]+"'>"+LIVROS[i]+"</option>";}sel.innerHTML=html;var selM=document.getElementById("livroBibliaM");if(selM){selM.innerHTML=html;}carregarCapitulos();}
+function carregarCapitulos(){var livro=getVal("livroBiblia")||"Gênesis";var max=livro=="Salmos"?150:livro=="Gênesis"?50:livro=="João"?21:livro=="Mateus"?28:30;var html="";for(var i=1;i<=max;i++){html+="<option value='"+i+"'>Capítulo "+i+"</option>";}setTxt("capBiblia",html);mostrarVersiculo();}
+function carregarCapitulosM(){var livro=getVal("livroBibliaM")||"Gênesis";var max=livro=="Salmos"?150:30;var html="";for(var i=1;i<=max;i++){html+="<option value='"+i+"'>Capítulo "+i+"</option>";}setTxt("capBibliaM",html);mostrarVersiculoM();}
+function mostrarVersiculo(){var livro=getVal("livroBiblia");var cap=getVal("capBiblia");var chave=livro+"|"+cap;var txt=TEXTOS_BIBLIA[chave]||(livro+" "+cap+" - Clique em ABRIR BÍBLIA COMPLETA ONLINE para ler o capítulo completo com todos os versículos. Aqui mostramos os versículos mais amados da igreja.");setTxt("textoBiblia",txt);}
+function mostrarVersiculoM(){var livro=getVal("livroBibliaM");var cap=getVal("capBibliaM");var chave=livro+"|"+cap;var txt=TEXTOS_BIBLIA[chave]||(livro+" "+cap+" - Leia o capítulo completo na Bíblia Online.");setTxt("textoBibliaM",txt);}
+function buscarBiblia(){var q=(getVal("buscaBiblia")||"").toLowerCase();if(!q){return;}for(var i=0;i<LIVROS.length;i++){if(q.indexOf(LIVROS[i].toLowerCase())>-1){setVal("livroBiblia",LIVROS[i]);carregarCapitulos();return;}}if(q.indexOf("joao 3")>-1||q.indexOf("joão 3")>-1){setVal("livroBiblia","João");carregarCapitulos();setVal("capBiblia","3");mostrarVersiculo();}}
+function carregarHinos(){var q=(getVal("buscaHino")||"").toLowerCase();var html="";for(var i=0;i<HINOS.length;i++){if(q&&HINOS[i].t.toLowerCase().indexOf(q)==-1&&String(HINOS[i].n)!=q){continue;}html+="<div class='hinoCard'><b>"+HINOS[i].n+" - "+HINOS[i].t+"</b><p style='font-size:13px;line-height:1.6;margin-top:6px'>"+HINOS[i].letra+"</p></div>";}if(!html){html="<div class='vazio'>Nenhum hino encontrado. Procure por: Firmes, Amazing, Porque Ele Vive, Grandioso</div>";}setTxt("listaHinos",html);}
+function carregarHinosM(){var q=(getVal("buscaHinoM")||"").toLowerCase();var html="";for(var i=0;i<HINOS.length;i++){if(q&&HINOS[i].t.toLowerCase().indexOf(q)==-1){continue;}html+="<div class='hinoCard'><b>"+HINOS[i].n+" - "+HINOS[i].t+"</b><p style='font-size:13px;line-height:1.6'>"+HINOS[i].letra+"</p></div>";}setTxt("listaHinosM",html);}
+function abrirBibliaMembro(){var d=document.getElementById("bibliaMembro");if(d){d.style.display=d.style.display=="none"?"block":"none";}iniciarBiblia();carregarHinosM();}
+function criarAlbum(){var nome=getVal("nomeAlbum").trim();if(!nome){alert("Digite o nome do álbum!");return;}igreja().albuns.push({nome:nome,fotos:[]});salvarDB();setVal("nomeAlbum","");carregarAlbuns();carregar();}
+function carregarAlbuns(){var ig=igreja();var html="";for(var i=0;i<ig.albuns.length;i++){var capa=ig.albuns[i].fotos.length>0?"<img src='"+ig.albuns[i].fotos[0]+"' style='width:100%;height:120px;object-fit:cover;border-radius:10px'>":"<div style='height:80px;background:#ddd;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:32px'>📸</div>";html+="<div class='albumCard' onclick='abrirAlbum("+i+")'>"+capa+"<b>"+ig.albuns[i].nome+"</b><br><small>"+ig.albuns[i].fotos.length+" foto(s) - Clique para ver</small></div>";}if(!html){html="<div class='vazio'>Nenhum álbum ainda. Crie um álbum como: Culto de Domingo, Batismo, Retiro</div>";}setTxt("listaAlbuns",html);var res="";for(var j=0;j<ig.albuns.length&&j<2;j++){res+="<div class='albumCard' onclick='irPara(\"fotos\");abrirAlbum("+j+")'><b>"+ig.albuns[j].nome+"</b> - "+ig.albuns[j].fotos.length+" foto(s)</div>";}setTxt("albunsResumo",res||"<div class='vazio'>Nenhum álbum ainda</div>");}
+function abrirAlbum(i){albumAberto=i;var a=igreja().albuns[i];if(!a){return;}var html="<div class='card'><h3>📸 "+a.nome+"</h3><label>Adicionar fotos nesse álbum:</label><input type='file' accept='image/*' multiple onchange='adicionarFotos(event)'><div class='fotoGrid'>";for(var f=0;f<a.fotos.length;f++){html+="<img src='"+a.fotos[f]+"' onclick='window.open(\""+a.fotos[f]+"\",\"_blank\")'>";}html+="</div><button type='button' class='vermelho' onclick='excluirAlbum("+i+")'>EXCLUIR ÁLBUM</button><button type='button' class='cinza' onclick='document.getElementById(\"detalheAlbum\").innerHTML=\"\"'>FECHAR</button></div>";setTxt("detalheAlbum",html);}
+function adicionarFotos(e){var files=e.target.files;for(var i=0;i<files.length;i++){var r=new FileReader();r.onload=function(ev){igreja().albuns[albumAberto].fotos.push(ev.target.result);salvarDB();abrirAlbum(albumAberto);carregarAlbuns();};r.readAsDataURL(files[i]);}}
+function excluirAlbum(i){if(!confirm("Excluir esse álbum?")){return;}igreja().albuns.splice(i,1);salvarDB();carregarAlbuns();setTxt("detalheAlbum","");carregar();}
+function carregarAlbunsMembro(){var ig=igreja();var html="";for(var i=0;i<ig.albuns.length;i++){var fotos="";for(var f=0;f<ig.albuns[i].fotos.length&&f<3;f++){fotos+="<img src='"+ig.albuns[i].fotos[f]+"' style='width:80px;height:80px;object-fit:cover;border-radius:10px'>";}html+="<div class='albumCard'><b>"+ig.albuns[i].nome+"</b> - "+ig.albuns[i].fotos.length+" foto(s)<div style='display:flex;gap:6px;margin-top:8px;flex-wrap:wrap'>"+fotos+"</div></div>";}if(!html){html="<div class='vazio'>Nenhuma foto ainda</div>";}setTxt("membroAlbuns",html);}
+function carregar(){try{if(!igrejaAtual||!igreja()){return;}var ig=igreja();var filtroMes=getVal("filtroMes")||"todos";var nomesMes=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];var finFil=[];for(var ff=0;ff<ig.financas.length;ff++){if(filtroMes=="todos"){finFil.push(ig.financas[ff]);}else{var mm=ig.financas[ff].mes;if(mm===undefined){var pp=ig.financas[ff].data.split("/");if(pp.length==3){mm=parseInt(pp[1])-1;}}if(String(mm)==filtroMes){finFil.push(ig.financas[ff]);}}}var entr=0,said=0,pix=0,din=0;for(var i=0;i<finFil.length;i++){if(finFil[i].tipo=="entrada"){entr+=finFil[i].valor;}else{said+=finFil[i].valor;}if(finFil[i].forma=="PIX"){pix+=finFil[i].valor;}else{din+=finFil[i].valor;}}var saldo=entr-said;setTxt("olaPastor",ig.pastor);setTxt("admInfo",ig.adm?"Seu ADM: "+ig.adm:"");setTxt("tesInfo",ig.tesoureiro?"Tesoureiro: "+ig.tesoureiro:"");setTxt("tituloMes",filtroMes=="todos"?"Todos os Meses":nomesMes[parseInt(filtroMes)]);setTxt("nAprov",ig.membros.length);setTxt("nSaldo","R$ "+saldo);setTxt("nEntr","R$ "+entr);setTxt("nSaida","R$ "+said);setTxt("totalEntr","R$ "+entr);setTxt("totalSaida","R$ "+said);setTxt("totalSaldo","R$ "+saldo);setTxt("totalPix","R$ "+pix);setTxt("totalDin","R$ "+din);var ana="Análise: ";if(entr==0&&said==0){ana+="Nenhum lançamento ainda.";}else if(saldo<0){ana+="Cuidado! Gastou mais do que entrou!";}else if(pix>din){ana+="Maioria via PIX.";}else{ana+="Maioria em Dinheiro.";}setTxt("analise",ana);setVal("nomeIgreja",igrejaAtual);setVal("meuNome",ig.pastor);setVal("meuTel",ig.pastorTel||"");setVal("minhaSenha",ig.senha||"");setVal("endIgreja",ig.endereco||"");setVal("telIgreja",ig.telefone||"");setVal("pixIgreja",ig.pix||"");setTxt("admAtual",ig.adm?"<div class='caixa'>ADM atual: <b>"+ig.adm+"</b></div>":"<div class='vazio'>Nenhum ADM ainda</div>");setTxt("tesAtual",ig.tesoureiro?"<div class='caixa'>Tesoureiro atual: <b>"+ig.tesoureiro+"</b></div>":"<div class='vazio'>Nenhum Tesoureiro ainda</div>");if(ig.logo){var l=document.getElementById("logoTop");if(l){l.src=ig.logo;l.style.display="block";}}var badge=document.getElementById("badgePend");if(badge){if(ig.pendentes.length>0){badge.style.display="inline";badge.innerHTML=ig.pendentes.length;}else{badge.style.display="none";}}var hoje=new Date();var mesAtual=hoje.getMonth();var diaHoje=hoje.getDate();var mesEl=document.getElementById("mesNiver");if(mesEl&&!mesEl.dataset.ok){mesEl.value=mesAtual;mesEl.dataset.ok="1";}var mesSel=parseInt(getVal("mesNiver")||mesAtual);var busca=(getVal("buscaMembro")||"").toLowerCase();var copia=[];for(var si=0;si<ig.membros.length;si++){copia.push({m:ig.membros[si],orig:si});}copia.sort(function(a,b){return a.m.nome.localeCompare(b.m.nome);});var txtAprov="";var contNiverMes=0;var listaNiver=[];for(var k=0;k<copia.length;k++){var mmm=copia[k].m;if(mmm.nasc){var partes=mmm.nasc.split("-");var mesN=parseInt(partes[1])-1;var diaN=parseInt(partes[2]);if(mesN==mesAtual){contNiverMes++;}listaNiver.push({nome:mmm.nome,dia:diaN,mes:mesN,tel:mmm.tel||"",foto:mmm.foto||""});}if(busca&&mmm.nome.toLowerCase().indexOf(busca)==-1){continue;}var bat2=mmm.batizado||"Não";txtAprov+="<div class='membroLinha' onclick='verMembro("+k+")'>"+htmlFoto(mmm.foto,mmm.nome,true)+"<div class='mInfo'><div class='mNome'>"+mmm.nome+"</div><div class='mSub'>"+(mmm.tel||"Sem celular")+" • Batizado: "+bat2+" • VER DETALHES ›</div></div></div>";}if(!txtAprov){txtAprov="<div class='vazio'>Nenhum membro</div>";}setTxt("listaAprov",txtAprov);setTxt("nNiverMes",contNiverMes);listaNiver.sort(function(a,b){if(a.mes!=b.mes){return a.mes-b.mes;}return a.dia-b.dia;});var txtNiver="";for(var ni=0;ni<listaNiver.length;ni++){var it=listaNiver[ni];if(it.mes!=mesSel){continue;}var ehHoje=(it.mes==mesAtual&&it.dia==diaHoje);var cls=ehHoje?"niverCard hojeCard":"niverCard";var titulo=ehHoje?"HOJE É O DIA!":""+it.dia+"/"+(it.mes+1);var msgNiver="Feliz Aniversário, "+it.nome+"! Que Deus te abençoe grandemente!";if(ehHoje){msgNiver="HOJE É SEU DIA, "+it.nome.toUpperCase()+"! Parabéns!";}txtNiver+="<div class='"+cls+"'>"+htmlFoto(it.foto,it.nome,false)+"<h2>"+it.nome+"</h2><p><b>"+titulo+"</b></p><div style='font-style:italic;color:#555;margin:10px 0'>"+msgNiver+"</div><button type='button' class='rosa' onclick='enviarParabens(\""+it.nome.replace(/\"/g,"")+"\",\""+(it.tel||"")+"\")'>ENVIAR PARABÉNS NO WHATSAPP</button></div>";}if(!txtNiver){txtNiver="<div class='vazio'>Nenhum aniversariante nesse mês</div>";}setTxt("listaNiver",txtNiver);var prox="";var cont=0;for(var pi=0;pi<listaNiver.length&&cont<3;pi++){var pp=listaNiver[pi];if(pp.mes>mesAtual||(pp.mes==mesAtual&&pp.dia>=diaHoje)){prox+="<div class='niverCard'>"+htmlFoto(pp.foto,pp.nome,false)+"<b>"+pp.dia+"/"+(pp.mes+1)+" - "+pp.nome+"</b><br><button type='button' class='rosa' onclick='enviarParabens(\""+pp.nome.replace(/\"/g,"")+"\",\""+(pp.tel||"")+"\")'>ENVIAR PARABÉNS</button></div>";cont++;}}if(!prox){prox="<div class='vazio'>Nenhum aniversário próximo</div>";}setTxt("niverResumo",prox);var sel=document.getElementById("quemFin");if(sel){var html="<option value=''>Escolha um membro...</option>";for(var m=0;m<copia.length;m++){html+="<option value='"+copia[m].m.nome+"'>"+copia[m].m.nome+"</option>";}html+="<option value='NOVO'>+ Nome novo - primeira vez</option>";sel.innerHTML=html;}var selADM=document.getElementById("selectADM");if(selADM){var htmlADM="<option value=''>Escolha um membro...</option>";for(var ma=0;ma<copia.length;ma++){htmlADM+="<option value='"+copia[ma].m.nome+"'>"+copia[ma].m.nome+"</option>";}selADM.innerHTML=htmlADM;}var selTes=document.getElementById("selectTesoureiro");if(selTes){var htmlTes="<option value=''>Escolha um membro...</option>";for(var mt=0;mt<copia.length;mt++){htmlTes+="<option value='"+copia[mt].m.nome+"'>"+copia[mt].m.nome+"</option>";}selTes.innerHTML=htmlTes;}var txtPend="";for(var j=0;j<ig.pendentes.length;j++){var pj=ig.pendentes[j];txtPend+="<div class='membroLinha'>"+htmlFoto(pj.foto,pj.nome,true)+"<div class='mInfo'><div class='mNome'>"+pj.nome+"</div><div class='mSub'>Batizado: "+(pj.batizado||"Não")+"</div></div><div><button type='button' class='verde' style='width:auto;padding:8px 14px' onclick='aprovar("+j+")'>Aceitar</button> <button type='button' class='vermelho' style='width:auto;padding:8px 14px' onclick='rejeitar("+j+")'>Recusar</button></div></div>";}if(!txtPend){txtPend="<div class='vazio'>Nenhum pedido</div>";}setTxt("listaPend",txtPend);var txtPed="";for(var p=0;p<ig.pedidos.length;p++){var visTxt=ig.pedidos[p].vis=="privado"?"🔒 PRIVADO - Só Pastor e ADM":"🌍 PÚBLICO";var qOrando=(ig.pedidos[p].orando||[]).length;txtPed+="<div class='item'><b>"+ig.pedidos[p].nome+"</b> - <small>"+visTxt+"</small><br>"+ig.pedidos[p].texto+"<br><small>🙏 "+qOrando+" orando: "+(ig.pedidos[p].orando||[]).join(", ")+"</small><br><button type='button' class='verde pequeno' onclick='orarPedidoPastor("+p+")'>🙏 ESTOU ORANDO</button></div>";}if(!txtPed){txtPed="<div class='vazio'>Nenhum pedido</div>";}setTxt("listaPedidos",txtPed);setTxt("pedResumo",txtPed);var txtV="";for(var v=0;v<ig.visitantes.length;v++){txtV+="<div class='item'><b>"+ig.visitantes[v].nome+"</b></div>";}if(!txtV){txtV="<div class='vazio'>Nenhum visitante</div>";}setTxt("listaVisit",txtV);var txtF="";for(var f=finFil.length-1;f>=0;f--){var cor=finFil[f].tipo=="entrada"?"verdeTxt":"vermTxt";var sinal=finFil[f].tipo=="entrada"?"+":"-";txtF+="<div class='item'><b class='"+cor+"'>"+sinal+" R$ "+finFil[f].valor+"</b> - "+finFil[f].cat+"<br><span style='font-size:12px'>"+finFil[f].quem+" | "+finFil[f].forma+" | "+finFil[f].desc+" | "+finFil[f].data+"</span></div>";}if(!txtF){txtF="<div class='vazio'>Nenhum lançamento nesse mês</div>";}setTxt("listaFin",txtF);var txtEv="";for(var e=0;e<ig.eventos.length;e++){var d=ig.eventos[e].data.split("-").reverse().join("/");var tagGrupo=ig.eventos[e].grupo?" <small>🔁 Repete</small>":"";txtEv+="<div class='item'><b>"+d+" - "+ig.eventos[e].nome+"</b>"+tagGrupo+"<br>"+ig.eventos[e].det+"<br><button type='button' style='width:auto;padding:6px 12px' onclick='editarEvento("+e+")'>EDITAR</button> <button type='button' class='vermelho' style='width:auto;padding:6px 12px' onclick='apagarEvento("+e+")'>Excluir</button></div>";}if(!txtEv){txtEv="<div class='vazio'>Nenhum evento</div>";}setTxt("listaEventos",txtEv);var txtHist="";for(var h=0;h<ig.avisos.length;h++){txtHist+="<div class='item'><small>"+ig.avisos[h].data+"</small><br>"+ig.avisos[h].texto+"<br><button type='button' class='vermelho' style='width:auto;padding:5px 10px' onclick='apagarAviso("+h+")'>Apagar</button></div>";}if(!txtHist){txtHist="<div class='vazio'>Nenhum aviso ainda</div>";}setTxt("histAvisos",txtHist);carregarAlbuns();}catch(e){console.log("Erro: "+e.message);}}
+mostrarHome();mudarTipo();
 </script>
 </body>
 </html>
