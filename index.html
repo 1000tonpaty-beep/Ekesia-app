@@ -33,6 +33,7 @@ body{background:#EEF2F7;padding-bottom:30px}
 input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-top:8px}
 button{padding:12px;border:none;border-radius:12px;background:#0A2A5E;color:#fff;font-weight:bold;margin-top:10px;width:100%}
 button.verde{background:#28A745}button.vermelho{background:#DC3545}button.cinza{background:#eee;color:#333}button.rosa{background:#E91E63}button.dourado{background:linear-gradient(135deg,#D4A017,#FFD700);color:#333}
+button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 .item{padding:10px;border-bottom:1px solid #eee}.vazio{background:#F8F9FA;padding:14px;border-radius:12px;text-align:center;color:#888}
 .verdeTxt{color:#28A745!important}.vermTxt{color:#DC3545!important}label{font-size:12px;color:#555}
 .caixa{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}
@@ -71,7 +72,8 @@ button.verde{background:#28A745}button.vermelho{background:#DC3545}button.cinza{
 <div class="versiculo">“Onde dois ou três estiverem reunidos em meu nome, ali estou no meio deles.”<br><b>— Mateus 18:20</b></div>
 </div>
 <div id="form-pastor" class="card" style="display:none"><h3>🙏 Entrar como Pastor</h3><p style="font-size:13px;color:#555">Igreja: <b>Igreja Batista Transformação</b></p><label>Senha do Pastor:</label><input id="senhaPastorHome" type="password" placeholder="Senha do pastor"><button type="button" onclick="entrarPastor()">ENTRAR COMO PASTOR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
-<div id="form-membro" class="card" style="display:none"><h3>👥 Entrar como Membro</h3><p style="font-size:13px;color:#555">Igreja: <b>Igreja Batista Transformação</b></p><input id="membroNomeLogin" placeholder="Seu nome completo"><input id="membroSenhaLogin" type="password" placeholder="Sua senha"><button type="button" class="verde" onclick="entrarMembro()">ENTRAR COMO MEMBRO</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
+<div id="form-membro" class="card" style="display:none"><h3>👥 Entrar como Membro</h3><p style="font-size:13px;color:#555">Igreja: <b>Igreja Batista Transformação</b></p><input id="membroNomeLogin" placeholder="Seu nome completo"><input id="membroSenhaLogin" type="password" placeholder="Sua senha"><button type="button" class="verde" onclick="entrarMembro()">ENTRAR COMO MEMBRO</button><button type="button" class="outline" onclick="mostrarCadastroMembro()">NÃO TENHO CADASTRO - QUERO ME CADASTRAR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
+<div id="form-cadastro-membro" class="card" style="display:none"><h3>📝 Cadastrar como Novo Membro</h3><p style="font-size:13px;color:#555">Preencha e o pastor vai aprovar seu cadastro!</p><input id="cadMembroNome" placeholder="Seu nome completo"><input id="cadMembroTel" placeholder="Seu celular"><input id="cadMembroNasc" type="date"><input id="cadMembroSenha" placeholder="Crie uma senha"><button type="button" class="verde" onclick="cadastrarMembroNovo()">ENVIAR MEU CADASTRO</button><button type="button" class="cinza" onclick="mostrarForm('membro')">VOLTAR PARA ENTRAR</button></div>
 <div id="form-visitante" class="card" style="display:none"><h3>💛 Sou Visitante</h3><p style="font-size:13px;color:#555">Igreja: <b>Igreja Batista Transformação</b></p><input id="visitNome" placeholder="Seu nome"><input id="visitTel" placeholder="Seu celular (opcional)"><button type="button" class="rosa" onclick="cadastrarVisitante()">QUERO CONHECER A IGREJA</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
 </div>
 <div id="tela-pastor" style="display:none">
@@ -188,11 +190,32 @@ var btn=document.getElementById("btn-"+t);if(btn){btn.className="on";}
 window.scrollTo(0,0);
 }
 function mostrarForm(tipo){
-var ids=["form-pastor","form-membro","form-visitante"];
+var ids=["form-pastor","form-membro","form-visitante","form-cadastro-membro"];
 for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el){el.style.display="none";}}
 if(!tipo){return;}
 var alvo=document.getElementById("form-"+tipo);
 if(alvo){alvo.style.display="block";alvo.scrollIntoView();}
+}
+function mostrarCadastroMembro(){
+document.getElementById("form-membro").style.display="none";
+var f=document.getElementById("form-cadastro-membro");if(f){f.style.display="block";f.scrollIntoView();}
+}
+function cadastrarMembroNovo(){
+var n=getVal("cadMembroNome").trim();
+var tel=getVal("cadMembroTel").trim();
+var nasc=getVal("cadMembroNasc");
+var senha=getVal("cadMembroSenha").trim();
+if(!n){alert("Digite seu nome completo!");return;}
+if(!senha){alert("Crie uma senha!");return;}
+var ig=igreja();
+for(var i=0;i<ig.membros.length;i++){if(ig.membros[i].nome.toLowerCase()==n.toLowerCase()){alert("Você já está cadastrado! É só entrar como membro!");return;}}
+for(var j=0;j<ig.pendentes.length;j++){if(ig.pendentes[j].nome.toLowerCase()==n.toLowerCase()){alert("Seu cadastro já foi enviado! Aguarde o pastor aprovar!");return;}}
+ig.pendentes.push({nome:n,tel:tel,senha:senha,nasc:nasc});
+salvarDB();
+setVal("cadMembroNome","");setVal("cadMembroTel","");setVal("cadMembroNasc","");setVal("cadMembroSenha","");
+alert("Cadastro enviado, "+n+"! Aguarde o pastor aprovar. Depois é só entrar com seu nome e senha!");
+mostrarForm('membro');
+setVal("membroNomeLogin",n);
 }
 function sincronizarIgreja(nome){igrejaAtual=NOME_IGREJA_FIXO;}
 function sincronizarSelects(){}
@@ -226,7 +249,10 @@ var senhaM=getVal("membroSenhaLogin").trim();
 if(!nomeM||!senhaM){alert("Digite seu nome e sua senha!");return;}
 var achado=null;
 for(var i=0;i<ig.membros.length;i++){if(ig.membros[i].nome.toLowerCase()==nomeM.toLowerCase()&&ig.membros[i].senha==senhaM){achado=ig.membros[i];}}
-if(!achado){alert("Membro não encontrado ou senha errada! Peça pro pastor te cadastrar!");return;}
+if(!achado){
+var pend=false;for(var p=0;p<ig.pendentes.length;p++){if(ig.pendentes[p].nome.toLowerCase()==nomeM.toLowerCase()){pend=true;}}
+if(pend){alert("Seu cadastro ainda está esperando o pastor aprovar! Fala com o pastor!");}else{alert("Você ainda não tem cadastro! Clica em NÃO TENHO CADASTRO - QUERO ME CADASTRAR e faz seu cadastro!");}
+return;}
 igrejaAtual=NOME_IGREJA_FIXO;membroAtual=achado.nome;
 document.getElementById("tela-home").style.display="none";
 document.getElementById("tela-pastor").style.display="none";
