@@ -11,10 +11,10 @@ body{background:#EEF2F7;padding-bottom:30px}
 .logo{width:auto;max-width:92%;height:auto;max-height:200px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;display:block;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .logoAppImg{width:auto;max-width:92%;height:auto;max-height:200px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;display:block;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 .logoApp{width:90px;height:90px;border-radius:50%;background:#FFD700;color:#0A2A5E;font-size:48px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto}
-.fotoMembro{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #D4A017;display:block;margin:0 auto 8px;background:#eee}
-.fotoMembroPequena{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #D4A017;vertical-align:middle;margin-right:8px;background:#eee}
-.fotoPlaceholder{width:80px;height:80px;border-radius:50%;background:#0A2A5E;color:#fff;font-size:32px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
-.fotoPlaceholderPeq{width:48px;height:48px;border-radius:50%;background:#0A2A5E;color:#fff;font-size:20px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle}
+.fotoMembro{width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #D4A017;display:block;margin:0 auto 10px;background:#eee}
+.fotoMembroPequena{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #D4A017;vertical-align:middle;background:#eee;flex-shrink:0}
+.fotoPlaceholder{width:120px;height:120px;border-radius:50%;background:#0A2A5E;color:#fff;font-size:48px;font-weight:bold;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:4px solid #D4A017}
+.fotoPlaceholderPeq{width:56px;height:56px;border-radius:50%;background:#0A2A5E;color:#fff;font-size:24px;font-weight:bold;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .boasVindas{font-size:22px;font-weight:bold;color:#0A2A5E;text-align:center;line-height:1.3}
 .subBoas{font-size:13px;color:#666;text-align:center;margin-top:6px;line-height:1.4}
 .btnHome{display:flex;align-items:center;gap:12px;text-align:left;padding:16px!important}
@@ -34,16 +34,23 @@ input,textarea,select{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 button{padding:12px;border:none;border-radius:12px;background:#0A2A5E;color:#fff;font-weight:bold;margin-top:10px;width:100%}
 button.verde{background:#28A745}button.vermelho{background:#DC3545}button.cinza{background:#eee;color:#333}button.rosa{background:#E91E63}button.dourado{background:linear-gradient(135deg,#D4A017,#FFD700);color:#333}
 button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
-.item{padding:10px;border-bottom:1px solid #eee}.vazio{background:#F8F9FA;padding:14px;border-radius:12px;text-align:center;color:#888}
+.item{padding:12px;border-bottom:1px solid #eee}.vazio{background:#F8F9FA;padding:14px;border-radius:12px;text-align:center;color:#888}
 .verdeTxt{color:#28A745!important}.vermTxt{color:#DC3545!important}label{font-size:12px;color:#555}
 .caixa{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}
-.detalhe{border:2px solid #0A2A5E;border-radius:14px;padding:12px;margin-top:10px;background:#F8F9FA;text-align:center}
+.detalhe{border:2px solid #0A2A5E;border-radius:18px;padding:20px 16px;margin-top:12px;background:#fff}
+.perfilFoto{text-align:center}
+.perfilNome{font-size:20px;color:#0A2A5E;text-align:center;line-height:1.2;margin:4px 0 12px}
+.perfilInfo{background:#F8F9FA;border-radius:12px;padding:12px;text-align:left;line-height:1.8;font-size:14px}
+.perfilInfo b{color:#333}
+.perfilForm{text-align:left;margin-top:12px}
 .niverCard{background:linear-gradient(135deg,#FFF8E1,#FFE0B2);border:2px solid #D4A017;border-radius:18px;padding:16px;margin-top:12px;text-align:center}
 .niverCard.hojeCard{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-color:#28A745}.niverCard h2{font-size:22px;color:#0A2A5E}
 .badgeADM{background:#FFD700;color:#333;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:bold}
 .badgeTES{background:#28A745;color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:bold}
-.badgeBAT{background:#007BFF;color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:bold}
-.badgeNBAT{background:#FF9800;color:#fff;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:bold}
+.membroLinha{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px;border-bottom:1px solid #eee}
+.membroLinha .mInfo{flex:1;min-width:0}
+.membroLinha .mNome{font-size:15px;color:#0A2A5E;font-weight:bold;line-height:1.2}
+.membroLinha .mSub{font-size:12px;color:#777;margin-top:3px}
 .rodape{text-align:center;padding:20px 12px 6px;color:#888;font-size:11px;line-height:1.5}.rodape b{color:#0A2A5E;font-size:13px}
 @media print{body{background:#fff}.topo,.menu,button,#cardLancar,#filtroMes,.rodape{display:none!important}.wrap{padding:0}.card{box-shadow:none;border:1px solid #000}#tela-home,#tela-pastor-inicio,#tela-pastor-membros,#tela-pastor-conteudo,#tela-pastor-niver,#tela-pastor-igreja,#tela-membro{display:none!important}#tela-pastor-fin{display:block!important}}
 </style>
@@ -72,7 +79,7 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 </div>
 <div id="form-pastor" class="card" style="display:none"><h3>🙏 Entrar como Pastor</h3><label>Senha do Pastor:</label><input id="senhaPastorHome" type="password" placeholder="Senha do pastor"><button type="button" onclick="entrarPastor()">ENTRAR COMO PASTOR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
 <div id="form-membro" class="card" style="display:none"><h3>👥 Entrar como Membro</h3><input id="membroNomeLogin" placeholder="Seu nome completo"><input id="membroSenhaLogin" type="password" placeholder="Sua senha"><button type="button" class="verde" onclick="entrarMembro()">ENTRAR COMO MEMBRO</button><button type="button" class="outline" onclick="mostrarCadastroMembro()">NÃO TENHO CADASTRO - QUERO ME CADASTRAR</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
-<div id="form-cadastro-membro" class="card" style="display:none"><h3>📝 Cadastrar como Novo Membro</h3><p style="font-size:13px;color:#555">Preencha e o pastor vai aprovar seu cadastro!</p><label>Sua foto:</label><input type="file" id="cadMembroFoto" accept="image/*" onchange="lerFotoCadastro(event)"><img id="prevFotoCad" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;margin:8px auto;border:3px solid #D4A017"><input id="cadMembroNome" placeholder="Seu nome completo"><input id="cadMembroTel" placeholder="Seu celular"><input id="cadMembroNasc" type="date"><label>Você já é batizado?</label><select id="cadMembroBatizado"><option value="Não">Não - Ainda não sou batizado</option><option value="Sim">Sim - Já sou batizado</option></select><input id="cadMembroSenha" placeholder="Crie uma senha"><button type="button" class="verde" onclick="cadastrarMembroNovo()">ENVIAR MEU CADASTRO</button><button type="button" class="cinza" onclick="mostrarForm('membro')">VOLTAR PARA ENTRAR</button></div>
+<div id="form-cadastro-membro" class="card" style="display:none"><h3>📝 Cadastrar como Novo Membro</h3><p style="font-size:13px;color:#555">Preencha e o pastor vai aprovar seu cadastro!</p><label>Sua foto:</label><input type="file" id="cadMembroFoto" accept="image/*" onchange="lerFotoCadastro(event)"><img id="prevFotoCad" style="display:none;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:10px auto;border:4px solid #D4A017"><input id="cadMembroNome" placeholder="Seu nome completo"><input id="cadMembroTel" placeholder="Seu celular"><input id="cadMembroNasc" type="date"><label>Você já é batizado?</label><select id="cadMembroBatizado"><option value="Não">Não - Ainda não sou batizado</option><option value="Sim">Sim - Já sou batizado</option></select><input id="cadMembroSenha" placeholder="Crie uma senha"><button type="button" class="verde" onclick="cadastrarMembroNovo()">ENVIAR MEU CADASTRO</button><button type="button" class="cinza" onclick="mostrarForm('membro')">VOLTAR PARA ENTRAR</button></div>
 <div id="form-visitante" class="card" style="display:none"><h3>💛 Sou Visitante</h3><input id="visitNome" placeholder="Seu nome"><input id="visitTel" placeholder="Seu celular (opcional)"><button type="button" class="rosa" onclick="cadastrarVisitante()">QUERO CONHECER A IGREJA</button><button type="button" class="cinza" onclick="mostrarForm('')">VOLTAR</button></div>
 </div>
 <div id="tela-pastor" style="display:none">
@@ -137,7 +144,7 @@ button.outline{background:#fff;color:#0A2A5E;border:2px solid #0A2A5E}
 </div>
 </div>
 <div id="tela-membro" style="display:none">
-<div class="card"><h3 id="membroBoas">Olá!</h3><p id="membroIgrejaNome"></p><div id="membroFoto"></div><div id="membroAvisos"></div></div>
+<div class="card"><div id="membroFoto" class="perfilFoto"></div><h3 id="membroBoas" style="text-align:center">Olá!</h3><p id="membroIgrejaNome"></p><div id="membroAvisos"></div></div>
 <div class="card"><h3>Devocional</h3><div id="membroDev"></div></div>
 <div class="card"><h3>Agenda da Igreja</h3><div id="membroEventos"></div></div>
 <div class="card"><h3>Pedido de Oração</h3><textarea id="pedidoTexto" placeholder="Escreva seu pedido..."></textarea><button type="button" class="rosa" onclick="enviarPedido()">ENVIAR PEDIDO DE ORAÇÃO</button></div>
@@ -165,7 +172,7 @@ function setVal(id,v){var el=document.getElementById(id);if(el){el.value=v;}}
 function getVal(id){var el=document.getElementById(id);return el?el.value:"";}
 function inicialLetra(nome){return nome?nome.charAt(0).toUpperCase():"?";}
 function htmlFoto(foto,nome,pequena){
-if(foto){return "<img src='"+foto+"' class='"+(pequena?"fotoMembroPequena":"fotoMembro")+"'>";}
+if(foto && foto.indexOf("data:image")===0){return "<img src='"+foto+"' class='"+(pequena?"fotoMembroPequena":"fotoMembro")+"'>";}
 if(pequena){return "<span class='fotoPlaceholderPeq'>"+inicialLetra(nome)+"</span>";}
 return "<div class='fotoPlaceholder'>"+inicialLetra(nome)+"</div>";
 }
@@ -176,7 +183,7 @@ function lerFotoManual(e){
 var r=new FileReader();r.onload=function(){fotoManualTemp=r.result;};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}
 }
 function lerFotoEdit(e){
-var r=new FileReader();r.onload=function(){fotoEditTemp=r.result;var p=document.getElementById("prevFotoEdit");if(p){p.src=r.result;}};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}
+var r=new FileReader();r.onload=function(){fotoEditTemp=r.result;var p=document.getElementById("prevFotoEdit");if(p){p.src=r.result;p.style.display="block";}};if(e.target.files[0]){r.readAsDataURL(e.target.files[0]);}
 }
 function carregarLogoApp(){
 var salvo=localStorage.getItem("eklesia_logo_app")||"IMG-20261112-WA8647.jpg";
@@ -273,7 +280,7 @@ document.getElementById("tela-membro").style.display="block";
 mostrarTopoIgreja();
 setTxt("membroBoas","Olá, "+achado.nome+"!");
 setTxt("membroIgrejaNome","");
-setTxt("membroFoto",htmlFoto(achado.foto,achado.nome,false)+"<p style='text-align:center;font-size:12px;color:#555'>"+(achado.batizado=="Sim"?"💧 Batizado":"🙏 Ainda não batizado")+"</p>");
+setTxt("membroFoto",htmlFoto(achado.foto,achado.nome,false)+"<p style='text-align:center;font-size:13px;color:#555'>"+(achado.batizado=="Sim"?"💧 Batizado":"Batizado: Não")+"</p>");
 var av="";for(var a=0;a<ig.avisos.length;a++){av+="<div class='caixa'><small>"+ig.avisos[a].data+"</small><br>"+ig.avisos[a].texto+"</div>";}
 if(!av){av="<div class='vazio'>Nenhum aviso ainda</div>";}
 setTxt("membroAvisos",av);
@@ -388,11 +395,10 @@ var m=item.m;fotoEditTemp="";
 var ehAdm=(ig.adm==m.nome);var ehTes=(ig.tesoureiro==m.nome);
 var nasc=m.nasc?m.nasc.split("-").reverse().join("/"):"Não informado";
 var batTxt=m.batizado||"Não";
-var batBadge=batTxt=="Sim"?"<span class='badgeBAT'>💧 BATIZADO</span>":"<span class='badgeNBAT'>🙏 NÃO BATIZADO</span>";
-var html="<div class='detalhe'>"+htmlFoto(m.foto,m.nome,false);
-html+="<h3>"+m.nome+" "+(ehAdm?"<span class='badgeADM'>ADM</span>":"")+" "+(ehTes?"<span class='badgeTES'>TESOUREIRO</span>":"")+" "+batBadge+"</h3>";
-html+="<p style='text-align:left'>Celular: <b>"+(m.tel||"Sem celular")+"</b><br>Nascimento: <b>"+nasc+"</b><br>Batizado: <b>"+batTxt+"</b><br>Senha: <b>"+(m.senha||"Sem senha")+"</b></p>";
-html+="<div style='text-align:left'><label>Trocar foto:</label><input type='file' accept='image/*' onchange='lerFotoEdit(event)'><img id='prevFotoEdit' src='"+(m.foto||"")+"' style='width:60px;height:60px;border-radius:50%;object-fit:cover;margin:6px auto;"+(m.foto?"":"display:none")+"'>";
+var html="<div class='detalhe'><div class='perfilFoto'>"+htmlFoto(m.foto,m.nome,false)+"</div>";
+html+="<div class='perfilNome'>"+m.nome+"</div>";
+html+="<div class='perfilInfo'>Celular: <b>"+(m.tel||"Sem celular")+"</b><br>Nascimento: <b>"+nasc+"</b><br>Batizado: <b>"+batTxt+"</b><br>Senha: <b>"+(m.senha||"Sem senha")+"</b></div>";
+html+="<div class='perfilForm'><label>Trocar foto:</label><input type='file' accept='image/*' onchange='lerFotoEdit(event)'><img id='prevFotoEdit' src='"+(m.foto||"")+"' style='width:80px;height:80px;border-radius:50%;object-fit:cover;margin:8px auto;display:block;"+(m.foto?"":"display:none")+"'>";
 html+="<label>Editar celular:</label><input id='editTel' value='"+(m.tel||"")+"'>";
 html+="<label>Data de nascimento:</label><input id='editNasc' type='date' value='"+(m.nasc||"")+"'>";
 html+="<label>É batizado?</label><select id='editBatizado'><option value='Não' "+(batTxt!="Sim"?"selected":"")+">Não - Ainda não é batizado</option><option value='Sim' "+(batTxt=="Sim"?"selected":"")+">Sim - Já é batizado</option></select>";
@@ -539,10 +545,8 @@ if(mesN==mesAtual){contNiverMes++;}
 listaNiver.push({nome:mmm.nome,dia:diaN,mes:mesN,tel:mmm.tel||"",foto:mmm.foto||""});
 }
 if(busca&&mmm.nome.toLowerCase().indexOf(busca)==-1){continue;}
-var ehAdm2=(ig.adm==mmm.nome);var ehTes2=(ig.tesoureiro==mmm.nome);
 var bat2=mmm.batizado||"Não";
-var batBadge2=bat2=="Sim"?"<span class='badgeBAT'>💧 BATIZADO</span>":"<span class='badgeNBAT'>NÃO BATIZADO</span>";
-txtAprov+="<div class='item' onclick='verMembro("+k+")' style='cursor:pointer'>"+htmlFoto(mmm.foto,mmm.nome,true)+"<b>"+mmm.nome+"</b> "+(ehAdm2?"<span class='badgeADM'>ADM</span>":"")+" "+(ehTes2?"<span class='badgeTES'>TESOUREIRO</span>":"")+" "+batBadge2+" <span style='color:#0A2A5E;font-size:11px'>VER DETALHES ></span><br><span style='font-size:12px;color:#777'>"+(mmm.tel||"Sem celular")+"</span></div>";
+txtAprov+="<div class='membroLinha' onclick='verMembro("+k+")'>"+htmlFoto(mmm.foto,mmm.nome,true)+"<div class='mInfo'><div class='mNome'>"+mmm.nome+"</div><div class='mSub'>"+(mmm.tel||"Sem celular")+" • Batizado: "+bat2+" • VER DETALHES ›</div></div></div>";
 }
 if(!txtAprov){txtAprov="<div class='vazio'>Nenhum membro</div>";}
 setTxt("listaAprov",txtAprov);setTxt("nNiverMes",contNiverMes);
@@ -589,7 +593,7 @@ selTes.innerHTML=htmlTes;
 var txtPend="";
 for(var j=0;j<ig.pendentes.length;j++){
 var pj=ig.pendentes[j];
-txtPend+="<div class='item'>"+htmlFoto(pj.foto,pj.nome,true)+"<b>"+pj.nome+"</b> "+((pj.batizado=="Sim")?"<span class='badgeBAT'>💧 BATIZADO</span>":"<span class='badgeNBAT'>NÃO BATIZADO</span>")+"<br><button type='button' class='verde' onclick='aprovar("+j+")'>Aceitar</button> <button type='button' class='vermelho' onclick='rejeitar("+j+")'>Recusar</button></div>";
+txtPend+="<div class='membroLinha'>"+htmlFoto(pj.foto,pj.nome,true)+"<div class='mInfo'><div class='mNome'>"+pj.nome+"</div><div class='mSub'>Batizado: "+(pj.batizado||"Não")+"</div></div><div><button type='button' class='verde' style='width:auto;padding:8px 14px' onclick='aprovar("+j+")'>Aceitar</button> <button type='button' class='vermelho' style='width:auto;padding:8px 14px' onclick='rejeitar("+j+")'>Recusar</button></div></div>";
 }
 if(!txtPend){txtPend="<div class='vazio'>Nenhum pedido</div>";}
 setTxt("pendResumo",txtPend);setTxt("listaPend",txtPend);
